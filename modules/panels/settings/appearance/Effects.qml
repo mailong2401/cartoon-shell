@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import qs.services
 import qs.commons
+import qs.components
 
 Item {
     id: effectsSettings
@@ -13,7 +14,6 @@ Item {
         try {
             return Directories.home;
         } catch (e) {
-            console.log("Directories.home unavailable, falling back to $HOME:", e);
             return Quickshell.env ? (Quickshell.env("HOME") || "") : "";
         }
     }
@@ -99,7 +99,6 @@ Item {
         try {
             Settings.effects.workspaceAnimation = effectData.key;
         } catch (e) {
-            console.log("Settings.effects.workspaceAnimation not initialized.");
         }
         effectsSettings.currentEffect = effectData.key;
     }
@@ -119,6 +118,29 @@ Item {
             width: scrollView.width
             spacing: ScalerService.s(15)
 
+            RowLayout {
+                Layout.fillWidth: true
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    CustomText {
+                        name: Settings.general.lang === "vi" ? "Chuyển động nền" : "Ambient motion"
+                        size: "small"
+                        isBold: true
+                    }
+                    CustomText {
+                        Layout.fillWidth: true
+                        name: Settings.general.lang === "vi" ? "Tắt để tiết kiệm CPU và pin." : "Turn off to save CPU and battery."
+                        size: "xs"
+                        textColor: theme.primary.dim_foreground
+                        wrapMode: Text.WordWrap
+                    }
+                }
+                CustomToggleSwitch {
+                    adapter: Settings.effects.ambientAnimations
+                    onClicked: Settings.effects.ambientAnimations = !Settings.effects.ambientAnimations
+                }
+            }
+
             // Header
             RowLayout {
                 Layout.fillWidth: true
@@ -126,9 +148,9 @@ Item {
                 Text {
                     text: lang?.effects?.title || "Hyprland Effects"
                     color: theme.primary.foreground
-                    font.pixelSize: ScalerService.s(24)
+                    font.pixelSize: FontService.pixelSize(24, FontService.family)
                     font.bold: true
-                    font.family: "ComicShannsMono Nerd Font"
+                    font.family: FontService.family
                 }
                 Item {
                     Layout.fillWidth: true
@@ -145,8 +167,8 @@ Item {
                 Layout.fillWidth: true
                 text: lang?.effects?.subtitle || "Hover to preview animation. Click to apply."
                 color: theme.primary.dim_foreground
-                font.pixelSize: ScalerService.s(13)
-                font.family: "ComicShannsMono Nerd Font"
+                font.pixelSize: FontService.pixelSize(13, FontService.family)
+                font.family: FontService.family
                 wrapMode: Text.WordWrap
             }
 
@@ -166,7 +188,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.minimumWidth: ScalerService.s(120)
                         Layout.preferredHeight: ScalerService.s(180)
-                        radius: ScalerService.s(12)
+                        radius: StyleService.radius(12)
                         color: Qt.alpha(theme.button.background, 0.5)
                         border.color: cardMouseArea.containsMouse ? theme.normal.blue : theme.button.border
                         border.width: ScalerService.s(effectsSettings.currentEffect === modelData.key ? 2 : 1)
@@ -184,7 +206,7 @@ Item {
                                 id: previewBox
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: ScalerService.s(85)
-                                radius: ScalerService.s(8)
+                                radius: StyleService.radius(8)
                                 clip: true
                                 color: Qt.alpha(theme.primary.background, 0.6)
 
@@ -196,7 +218,7 @@ Item {
                                         delegate: Rectangle {
                                             width: ScalerService.s(8)
                                             height: ScalerService.s(8)
-                                            radius: ScalerService.s(4)
+                                            radius: StyleService.radius(4)
                                             color: theme.primary.dim_foreground
                                             opacity: 0.3
                                         }
@@ -208,7 +230,7 @@ Item {
                                     id: previewBlock
                                     width: ScalerService.s(22)
                                     height: ScalerService.s(22)
-                                    radius: ScalerService.s(6)
+                                    radius: StyleService.radius(6)
                                     color: theme.normal.blue
                                     anchors.verticalCenter: previewBox.verticalCenter
                                     x: ScalerService.s(12)
@@ -371,15 +393,14 @@ Item {
                                     anchors.margins: ScalerService.s(6)
                                     width: ScalerService.s(22)
                                     height: ScalerService.s(22)
-                                    radius: ScalerService.s(11)
+                                    radius: StyleService.radius(11)
                                     color: theme.normal.green
                                     z: 5
-                                    Text {
-                                        text: "✓"
-                                        color: theme.primary.background
-                                        font.pixelSize: ScalerService.s(12)
-                                        font.bold: true
+                                    SettingsIcon {
+                                        name: "check"
+                                        textColor: theme.primary.background
                                         anchors.centerIn: parent
+                                        size: "xs"
                                     }
                                 }
                             }
@@ -398,14 +419,23 @@ Item {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: ScalerService.s(32)
-                                radius: ScalerService.s(6)
+                                radius: StyleService.radius(6)
                                 color: effectCard.isCurrent ? theme.normal.green : theme.normal.blue
-                                Text {
+                                RowLayout {
                                     anchors.centerIn: parent
-                                    text: effectCard.isCurrent ? "✓ Applied" : "Apply"
-                                    color: theme.primary.background
-                                    font.pixelSize: ScalerService.s(12)
-                                    font.bold: true
+                                    spacing: ScalerService.s(4)
+                                    SettingsIcon {
+                                        visible: effectCard.isCurrent
+                                        name: "check"
+                                        size: "xs"
+                                        textColor: theme.primary.background
+                                    }
+                                    Text {
+                                        text: effectCard.isCurrent ? "Applied" : "Apply"
+                                        color: theme.primary.background
+                                        font.pixelSize: ScalerService.s(12)
+                                        font.bold: true
+                                    }
                                 }
                             }
                         }
@@ -460,18 +490,17 @@ Item {
         anchors.bottomMargin: ScalerService.s(30)
         width: ScalerService.s(280)
         height: ScalerService.s(45)
-        radius: ScalerService.s(22)
+        radius: StyleService.radius(22)
         color: theme.normal.green
         z: 1001
 
         Row {
             anchors.centerIn: parent
             spacing: ScalerService.s(10)
-            Text {
-                text: "✓"
-                color: theme.primary.background
-                font.bold: true
-                font.pixelSize: ScalerService.s(16)
+            SettingsIcon {
+                name: "check"
+                textColor: theme.primary.background
+                size: "xs"
             }
             Text {
                 id: notificationText

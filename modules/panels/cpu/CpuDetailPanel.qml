@@ -50,7 +50,8 @@ PanelWindow {
         color: theme.primary.background
         border.color: theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
         anchors.centerIn: parent
         implicitWidth: root.animationProgress > 0 ? parent.width : 0
         implicitHeight: root.animationProgress > 0 ? parent.height : 0

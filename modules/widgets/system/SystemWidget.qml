@@ -60,6 +60,8 @@ Item {
         radius: ScalerService.s(Settings.appearance.radius1)
         border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
         ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: ScalerService.s(20)
             CustomText {
                 name: "System usage"
                 size: "xl"
@@ -68,8 +70,8 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
             }
             RowLayout {
-                anchors.fill: parent
-                anchors.margins: ScalerService.s(20)
+                Layout.fillWidth: true
+                Layout.fillHeight: true
                 spacing: ScalerService.s(20)
                 CircularUsage {
                     title: "CPU"

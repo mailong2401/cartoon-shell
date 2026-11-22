@@ -13,7 +13,7 @@ Rectangle {
   Layout.preferredHeight: ScalerService.s(40)
   Layout.fillWidth: true
   border.width: ScalerService.s(1)
-  radius: ScalerService.s(8)
+  radius: StyleService.radius(8)
   color: mouseArea.containsMouse ? theme.button.background_select : theme.button.background
   border.color: mouseArea.containsMouse ? theme.button.border_select : theme.button.border
   scale: mouseArea.containsMouse ? 0.98 : 1.0

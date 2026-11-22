@@ -68,7 +68,6 @@ Item {
         focus: true
 
         // Tính chiều cao nội dung theo Layout
-        contentHeight: mainLayout.implicitHeight
 
         model: 1
         delegate: ColumnLayout {
@@ -78,7 +77,7 @@ Item {
 
             // Header Section
             HeaderSettings {
-                name: root.lang?.wallpapers?.title || "Wallpapers"
+                name: LanguageService.translations?.wallpapers?.title || "Wallpapers"
             }
 
             // Separator
@@ -98,7 +97,7 @@ Item {
                 Rectangle {
                     Layout.preferredHeight: ScalerService.s(36)
                     Layout.fillWidth: true
-                    radius: ScalerService.s(8)
+                    radius: StyleService.radius(8)
                     color: theme.button.background
                     border.color: theme.button.border
                     border.width: ScalerService.s(1)
@@ -150,7 +149,7 @@ Item {
                     delegate: Rectangle {
                         Layout.preferredWidth: ScalerService.s(110)
                         Layout.preferredHeight: ScalerService.s(32)
-                        radius: ScalerService.s(6)
+                        radius: StyleService.radius(6)
                         color: root.currentScreenIndex === index ? theme.normal.blue : theme.button.background
                         border.color: theme.button.border
                         border.width: ScalerService.s(1)
@@ -203,11 +202,11 @@ Item {
                                 clip: true
                                 color: folderModel.isFolder(index) ? Qt.alpha(theme.normal.blue, 0.15) : "transparent"
 
-                                Text {
+                                SettingsIcon {
                                     visible: folderModel.isFolder(index)
                                     anchors.centerIn: parent
-                                    text: "🖿"
-                                    font.pixelSize: ScalerService.s(42)
+                                    name: "folder"
+                                    size: "xl"
                                 }
 
                                 Image {
@@ -228,15 +227,14 @@ Item {
                                     anchors.margins: ScalerService.s(6)
                                     width: ScalerService.s(22)
                                     height: ScalerService.s(22)
-                                    radius: ScalerService.s(11)
+                                    radius: StyleService.radius(11)
                                     color: theme.normal.magenta
 
-                                    Text {
-                                        text: "▶"
-                                        color: theme.primary.background
-                                        font.pixelSize: ScalerService.s(10)
-                                        font.bold: true
+                                    SettingsIcon {
+                                        name: "play_arrow"
+                                        textColor: theme.primary.background
                                         anchors.centerIn: parent
+                                        size: "xs"
                                     }
                                 }
 
@@ -247,15 +245,14 @@ Item {
                                     anchors.margins: ScalerService.s(6)
                                     width: ScalerService.s(22)
                                     height: ScalerService.s(22)
-                                    radius: ScalerService.s(11)
+                                    radius: StyleService.radius(11)
                                     color: theme.normal.green
 
-                                    Text {
-                                        text: "✓"
-                                        color: theme.primary.background
-                                        font.pixelSize: ScalerService.s(10)
-                                        font.bold: true
+                                    SettingsIcon {
+                                        name: "check"
+                                        textColor: theme.primary.background
                                         anchors.centerIn: parent
+                                        size: "xs"
                                     }
                                 }
                             }
@@ -278,7 +275,7 @@ Item {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     height: ScalerService.s(24)
-                                    radius: ScalerService.s(4)
+                                    radius: StyleService.radius(4)
                                     color: normalizePath(fileUrl) === root.currentWallpaper ? theme.normal.green : theme.normal.blue
 
                                     CustomText {
@@ -302,15 +299,15 @@ Item {
                                 Rectangle {
                                     Layout.preferredWidth: ScalerService.s(24)
                                     height: ScalerService.s(24)
-                                    radius: ScalerService.s(4)
+                                    radius: StyleService.radius(4)
                                     color: theme.button.background
                                     border.color: theme.button.border
 
-                                    Text {
+                                    SettingsIcon {
                                         anchors.centerIn: parent
-                                        text: "ℹ"
-                                        color: theme.primary.foreground
-                                        font.pixelSize: ScalerService.s(11)
+                                        name: "info"
+                                        textColor: theme.primary.foreground
+                                        size: "xs"
                                     }
 
                                     MouseArea {
@@ -337,14 +334,14 @@ Item {
                                 Rectangle {
                                     Layout.preferredWidth: ScalerService.s(24)
                                     height: ScalerService.s(24)
-                                    radius: ScalerService.s(4)
+                                    radius: StyleService.radius(4)
                                     color: theme.normal.red
 
-                                    Text {
+                                    SettingsIcon {
                                         anchors.centerIn: parent
-                                        text: "🗑"
-                                        color: theme.primary.background
-                                        font.pixelSize: ScalerService.s(11)
+                                        name: "delete"
+                                        textColor: theme.primary.background
+                                        size: "xs"
                                     }
 
                                     MouseArea {
@@ -407,7 +404,7 @@ Item {
             anchors.centerIn: parent
             width: ScalerService.s(440)
             height: ScalerService.s(380)
-            radius: ScalerService.s(12)
+            radius: StyleService.radius(12)
             color: theme.primary.background
             border.color: theme.button.border
             border.width: ScalerService.s(1)
@@ -417,11 +414,15 @@ Item {
                 anchors.margins: ScalerService.s(20)
                 spacing: ScalerService.s(10)
 
-                Text {
-                    text: "🛈 File Details"
-                    color: theme.normal.blue
-                    font.pixelSize: ScalerService.s(16)
-                    font.bold: true
+                RowLayout {
+                    spacing: ScalerService.s(8)
+                    SettingsIcon { name: "info"; size: "small" }
+                    Text {
+                        text: "File Details"
+                        color: theme.normal.blue
+                        font.pixelSize: ScalerService.s(16)
+                        font.bold: true
+                    }
                 }
 
                 Rectangle {
@@ -481,7 +482,7 @@ Item {
                     Layout.preferredWidth: ScalerService.s(90)
                     Layout.preferredHeight: ScalerService.s(30)
                     Layout.alignment: Qt.AlignRight
-                    radius: ScalerService.s(6)
+                    radius: StyleService.radius(6)
                     color: theme.button.background
                     border.color: theme.button.border
 
@@ -517,7 +518,7 @@ Item {
             anchors.centerIn: parent
             width: ScalerService.s(360)
             height: ScalerService.s(160)
-            radius: ScalerService.s(12)
+            radius: StyleService.radius(12)
             color: theme.primary.background
             border.color: theme.normal.red
             border.width: ScalerService.s(1)
@@ -527,11 +528,15 @@ Item {
                 anchors.margins: ScalerService.s(18)
                 spacing: ScalerService.s(12)
 
-                Text {
-                    text: "⚠️ Confirm Deletion"
-                    color: theme.normal.red
-                    font.pixelSize: ScalerService.s(15)
-                    font.bold: true
+                RowLayout {
+                    spacing: ScalerService.s(8)
+                    SettingsIcon { name: "warning"; size: "small" }
+                    Text {
+                        text: "Confirm Deletion"
+                        color: theme.normal.red
+                        font.pixelSize: ScalerService.s(15)
+                        font.bold: true
+                    }
                 }
 
                 Text {
@@ -549,7 +554,7 @@ Item {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(75)
                         Layout.preferredHeight: ScalerService.s(30)
-                        radius: ScalerService.s(6)
+                        radius: StyleService.radius(6)
                         color: theme.button.background
 
                         Text {
@@ -567,7 +572,7 @@ Item {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(75)
                         Layout.preferredHeight: ScalerService.s(30)
-                        radius: ScalerService.s(6)
+                        radius: StyleService.radius(6)
                         color: theme.normal.red
 
                         Text {
@@ -602,17 +607,16 @@ Item {
         anchors.topMargin: ScalerService.s(20)
         width: ScalerService.s(260)
         height: ScalerService.s(40)
-        radius: ScalerService.s(8)
+        radius: StyleService.radius(8)
         color: theme.normal.green
         z: 3000
 
         Row {
             anchors.centerIn: parent
             spacing: ScalerService.s(8)
-            CustomText {
-                name: "✓"
-                color: theme.primary.background
-                isBold: true
+            SettingsIcon {
+                name: "check"
+                textColor: theme.primary.background
                 size: "small"
             }
             CustomText {

@@ -198,7 +198,6 @@ Singleton {
                     command: ["bash", "-c", "${fullCmd.replace(/"/g, '\\"')}"]
                     onExited: function(exitCode) {
                         if (exitCode === 0) {
-                            console.log("Thumbnail created in cache:", thumbPath);
                             if (callbackFn) callbackFn(thumbPath);
                         } else {
                             console.error("Failed to create thumbnail:", stderr.text);
@@ -273,7 +272,6 @@ Singleton {
                 // Tạo thumbnail trong cache và trigger Matugen với thumbnail path
                 generateVideoThumbnail(path, function (thumbnailPath) {
                     if (thumbnailPath && thumbnailPath !== "") {
-                        console.log("Video thumbnail ready for matugen:", thumbnailPath);
                         if (typeof ThemeService !== 'undefined' && ThemeService.triggerMatugenOnWallpaperChange) {
                             ThemeService.triggerMatugenOnWallpaperChange(thumbnailPath);
                         }

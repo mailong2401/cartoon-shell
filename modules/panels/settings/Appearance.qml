@@ -28,6 +28,7 @@ Item {
         spacing: ScalerService.s(10)
         Bar.TopNavigationBar {
             animationProgress: root.animationProgress
+            selectedIndex: root.currentTab
             indexCategory: 1
             onCurrentTab: function (index) {
                 root.currentTab = index;
@@ -40,28 +41,32 @@ Item {
             currentIndex: root.currentTab
 
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: root.currentTab === 0
 
                 sourceComponent: Com.Theme {}
             }
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: root.currentTab === 1
 
                 sourceComponent: Com.Panel {}
             }
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: root.currentTab === 2
 
                 sourceComponent: Com.ClockTime {}
             }
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: root.currentTab === 3
 
@@ -69,7 +74,8 @@ Item {
             }
 
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: root.currentTab === 4
 
@@ -77,7 +83,8 @@ Item {
             }
 
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: root.currentTab === 5
 
@@ -93,7 +100,7 @@ Item {
                     text: lang?.appearance?.layout || "Layout"
                     color: theme.primary.foreground
                     font {
-                        family: "ComicShannsMono Nerd Font"
+                        family: FontService.family
                         pixelSize: ScalerService.s(24)
                         bold: true
                     }
@@ -115,7 +122,8 @@ Item {
             }
 
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: root.currentTab === 7
 

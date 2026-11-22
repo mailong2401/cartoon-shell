@@ -28,7 +28,6 @@ Item {
         flickableDirection: Flickable.VerticalFlick
         boundsBehavior: Flickable.StopAtBounds
         focus: true
-        contentHeight: mainLayout.implicitHeight
 
         model: 1
         delegate: ColumnLayout {
@@ -38,7 +37,7 @@ Item {
 
             // Header
             HeaderSettings {
-                name: root.lang?.appearance?.panel || "Panel"
+                name: LanguageService.translations?.appearance?.panel || "Panel"
             }
 
             // Separator

@@ -7,10 +7,11 @@ Rectangle {
     height: ScalerService.s(32)
     implicitWidth: ScalerService.s(56)
     implicitHeight: ScalerService.s(32)
-    radius: ScalerService.s(16)
+    radius: StyleService.radius(16)
     color: adapter ? theme.button.text : theme.button.background
+    RetroFrame { sunken: true }
 
-    scale: toggleMouseArea.containsPress ? 0.95 : (toggleMouseArea.containsMouse ? 1.05 : 1.0)
+    scale: StyleService.retro ? 1 : (toggleMouseArea.containsPress ? 0.95 : (toggleMouseArea.containsMouse ? 1.05 : 1.0))
     property bool adapter: true
     signal clicked
 
@@ -37,8 +38,9 @@ Rectangle {
         y: ScalerService.s(4)
         width: ScalerService.s(24)
         height: ScalerService.s(24)
-        radius: ScalerService.s(24) / 2
+        radius: StyleService.radius(12)
         color: theme.primary.dim_background
+        RetroFrame { sunken: toggleMouseArea.containsPress }
         border.width: ScalerService.s(1)
         border.color: theme.normal.black
 

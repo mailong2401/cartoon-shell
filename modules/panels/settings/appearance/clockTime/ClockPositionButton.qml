@@ -13,7 +13,7 @@ Rectangle {
 
   width: ScalerService.s(60)
   height: ScalerService.s(60)
-  radius: ScalerService.s(12)
+  radius: StyleService.radius(12)
   color: isSelected ? theme.button.text : (mouseArea.containsMouse ? theme.button.background_select : theme.button.background)
   border.color: isSelected ? theme.button.text : (mouseArea.containsPress ? theme.button.border_select : theme.button.border)
   border.width: ScalerService.s(3)
@@ -21,7 +21,7 @@ Rectangle {
   Rectangle {
     width: ScalerService.s(25)
     height: ScalerService.s(15)
-    radius: ScalerService.s(6)
+    radius: StyleService.radius(6)
     color: isSelected ? theme.primary.dim_background : theme.button.text
 
     anchors.top: anchorConfig.top ? parent.top : undefined

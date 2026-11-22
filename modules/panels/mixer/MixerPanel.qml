@@ -89,7 +89,8 @@ PanelWindow {
         color: theme.primary.background
         border.color: theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
 
         ColumnLayout {
             anchors.fill: parent
@@ -108,7 +109,7 @@ PanelWindow {
                 color: Qt.alpha(theme.primary.dim_background, 0.5)
                 border.color: theme.button.border_select
                 radius: ScalerService.s(Settings.appearance.radius2)
-                border.width: Settings.appearance.enableBorder ? ScalerService.s(2) : 0
+                border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(2) : 0
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -139,7 +140,7 @@ PanelWindow {
                 color: Qt.alpha(theme.primary.dim_background, 0.5)
                 border.color: theme.button.border_select
                 radius: ScalerService.s(Settings.appearance.radius2)
-                border.width: Settings.appearance.enableBorder ? ScalerService.s(2) : 0
+                border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(2) : 0
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -211,7 +212,7 @@ PanelWindow {
                 Rectangle {
                     Layout.preferredWidth: ScalerService.s(20)
                     Layout.preferredHeight: ScalerService.s(20)
-                    radius: ScalerService.s(10)
+                    radius: StyleService.radius(10)
                     color: theme.normal.green
                     opacity: 0.7
 

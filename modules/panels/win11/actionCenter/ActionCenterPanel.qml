@@ -106,6 +106,7 @@ PanelWindow {
         implicitHeight: root.animationProgress > 0 ? parent.height : 0
         color: theme.primary.background
         radius: ScalerService.s(Settings.appearance.radius1)
+        RetroFrame {}
         clip: true
 
         ColumnLayout {

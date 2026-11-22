@@ -68,7 +68,8 @@ RowLayout {
         }
     }
     Item {
-        anchors.fill: parent
+        Layout.fillWidth: true
+        Layout.fillHeight: true
         CustomRectangle {
             color: theme.primary.background
             anchors.centerIn: parent
@@ -83,9 +84,7 @@ RowLayout {
                 anchors.fill: parent
                 RowLayout {
                     spacing: ScalerService.s(20)
-                    IconImage {
-                        path: "launcher/win11.svg"
-                        size: "large"
+                    LauncherButton {
                     }
 
                     CustomRectangle {

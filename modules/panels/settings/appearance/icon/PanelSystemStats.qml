@@ -68,7 +68,7 @@ ColumnLayout {
   Rectangle {
     Layout.preferredWidth: parent.width * 0.8
     Layout.preferredHeight: ScalerService.s(2)
-    radius: ScalerService.s(8)
+    radius: StyleService.radius(8)
     color: theme.primary.dim_foreground
     Layout.alignment: Qt.AlignHCenter
   }
@@ -85,7 +85,7 @@ ColumnLayout {
   Rectangle {
     Layout.preferredWidth: parent.width * 0.8
     Layout.preferredHeight: ScalerService.s(2)
-    radius: ScalerService.s(8)
+    radius: StyleService.radius(8)
     color: theme.primary.dim_foreground
     Layout.alignment: Qt.AlignHCenter
   }
@@ -102,7 +102,7 @@ ColumnLayout {
   Rectangle {
     Layout.preferredWidth: parent.width * 0.8
     Layout.preferredHeight: ScalerService.s(2)
-    radius: ScalerService.s(8)
+    radius: StyleService.radius(8)
     color: theme.primary.dim_foreground
     Layout.alignment: Qt.AlignHCenter
   }
@@ -120,7 +120,7 @@ ColumnLayout {
   Rectangle {
     Layout.preferredWidth: parent.width * 0.8
     Layout.preferredHeight: ScalerService.s(2)
-    radius: ScalerService.s(8)
+    radius: StyleService.radius(8)
     color: theme.primary.dim_foreground
     Layout.alignment: Qt.AlignHCenter
   }

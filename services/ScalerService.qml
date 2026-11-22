@@ -74,14 +74,6 @@ Singleton {
           Settings.general.screenWidth = parseFloat(parts[0])
           Settings.general.screenHeight = parseFloat(parts[1])
           Settings.general.scale = parseFloat(parts[2])
-
-          console.log(
-            "[ScaleService]",
-            "width:", root.screenWidth,
-            "height:", root.screenHeight,
-            "scale:", root.screenScale,
-            "factor:", root.scaleFactor
-          )
         }
       }
     }

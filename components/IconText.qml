@@ -2,7 +2,10 @@ import QtQuick
 import qs.services
 
 Text {
+    id: root
     property string name: "undefined"
+    property string iconTheme: IconThemeService.themeName
+    readonly property string pixelSource: IconThemeService.glyphSource(name, iconTheme)
 
     // xs | small | normal | large | xl
     property string size: "normal"
@@ -14,8 +17,21 @@ Text {
     }
     renderType: Text.NativeRendering
 
-    text: name
-    color: textColor
+    text: pixelSource ? "\u25a0" : name
+    color: pixelSource ? "transparent" : textColor
+
+    // Unmapped glyphs retain native rendering instead of coarse pixelation.
+
+    ThemedIcon {
+        anchors.centerIn: parent
+        width: root.font.pixelSize
+        height: width
+        iconSource: root.pixelSource
+        iconTheme: root.iconTheme
+        visible: root.pixelSource !== ""
+        rotation: IconThemeService.glyphRotation(root.name)
+        fillMode: Image.PreserveAspectFit
+    }
 
     font.family: fontFamily
     Behavior on opacity {

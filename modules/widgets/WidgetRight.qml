@@ -27,7 +27,7 @@ PanelWindow {
             active: root.visibleGameWidget
             onLoaded: {
                 item.visible = Qt.binding(function () {
-                    root.visibleGameWidget;
+                    return root.visibleGameWidget;
                 });
             }
         }
@@ -36,7 +36,7 @@ PanelWindow {
             active: root.visibleSystemWidget
             onLoaded: {
                 item.visible = Qt.binding(function () {
-                    root.visibleSystemWidget;
+                    return root.visibleSystemWidget;
                 });
             }
         }

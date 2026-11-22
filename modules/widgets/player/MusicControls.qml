@@ -17,7 +17,7 @@ RowLayout {
   Rectangle {
     Layout.preferredWidth: ScalerService.s(48)
     Layout.preferredHeight: ScalerService.s(48)
-    radius: ScalerService.s(24)
+    radius: StyleService.radius(24)
     color: prevArea.containsMouse ? theme.button.text : theme.button.background
     opacity: root.animationProgress > 0.2 ? 1 : 0
     Behavior on opacity {
@@ -48,7 +48,7 @@ RowLayout {
   Rectangle {
     Layout.preferredWidth: ScalerService.s(64)
     Layout.preferredHeight: ScalerService.s(64)
-    radius: ScalerService.s(32)
+    radius: StyleService.radius(32)
     color: playArea.containsMouse ? Qt.alpha(theme.button.text, 0.5) : Qt.alpha(theme.button.background, 0.5)
     opacity: root.animationProgress > 0.3 ? 1 : 0
     Behavior on opacity {
@@ -79,7 +79,7 @@ RowLayout {
   Rectangle {
     Layout.preferredWidth: ScalerService.s(48)
     Layout.preferredHeight: ScalerService.s(48)
-    radius: ScalerService.s(24)
+    radius: StyleService.radius(24)
     color: nextArea.containsMouse ? theme.button.text : theme.button.background
     opacity: root.animationProgress > 0.4 ? 1 : 0
     Behavior on opacity {

@@ -106,15 +106,9 @@ RowLayout {
                 Item {
                     Layout.preferredWidth: ScalerService.s(8)
                 }
-                ButtonIconText {
-                    fontFamily: "Symbols Nerd Font"
-                    name: "󰣇"
-                    textColor: theme.button.text
-                    size: "small"
+                LauncherButton {
+                    iconSize: ScalerService.s(26)
                     Layout.alignment: Qt.AlignVCenter
-                    onClicked: {
-                        VisibleService.togglePanel("launcher");
-                    }
                 }
                 Item {
                     Layout.fillWidth: true

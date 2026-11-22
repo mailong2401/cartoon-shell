@@ -15,6 +15,8 @@ Rectangle {
     border.width: Settings.appearance.enableBorder ? ScalerService.s(2) : 0
 
     property real animationProgress: 0
+    property real iconIdlePhase: 0
+    property bool iconMotionEnabled: true
     property var apps: []
     property var allApps: []
     property string lastQuery: ""
@@ -51,6 +53,24 @@ Rectangle {
     }
 
     signal appLaunched
+
+    function launchApp(index) {
+        if (closeAfterLaunch.running || index < 0 || index >= apps.length) return;
+        const app = apps[index];
+        if (!app?.entry) return;
+        appList.itemAtIndex(index)?.playClick();
+        app.entry.execute();
+        appLaunched();
+        // Launch immediately; leave a brief moment to see the icon rebound.
+        closeAfterLaunch.restart();
+    }
+    Timer {
+        id: closeAfterLaunch
+        interval: 130
+        onTriggered: if (container.visible && (container.Window.window?.visible ?? false)) VisibleService.closeAllPanels()
+    }
+    onVisibleChanged: if (!visible) closeAfterLaunch.stop()
+    onIconMotionEnabledChanged: if (!iconMotionEnabled) closeAfterLaunch.stop()
 
     Repeater {
         id: appRepeater
@@ -188,6 +208,7 @@ Rectangle {
         // --- Danh sách Apps ---
         ListView {
             id: appList
+            objectName: "launcher-app-list"
             Layout.fillWidth: true
             Layout.fillHeight: true
             clip: true
@@ -198,6 +219,9 @@ Rectangle {
             keyNavigationWraps: true
 
             delegate: Rectangle {
+                id: appRow
+                objectName: "launcher-app-row-" + index
+                function playClick() { appIcon.playClick(); }
                 width: ListView.view.width
                 height: ScalerService.s(56)
                 radius: ScalerService.s(Settings.appearance.radius3)
@@ -226,12 +250,21 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(10)
 
-                    Image {
+                    LauncherPanelIcon {
+                        id: appIcon
+                        objectName: "launcher-app-icon-" + index
                         Layout.preferredWidth: ScalerService.s(36)
                         Layout.preferredHeight: ScalerService.s(36)
-                        fillMode: Image.PreserveAspectFit
-                        source: modelData.icon ? "image://icon/" + modelData.icon : ""
-                        asynchronous: true
+                        appIcon: true
+                        idlePhase: container.iconIdlePhase
+                        idleIndex: index + 12
+                        animationsEnabled: container.iconMotionEnabled
+                            && appRow.y + appRow.height > appList.contentY
+                            && appRow.y < appList.contentY + appList.height
+                        hovered: mouseArea.containsMouse || (appList.activeFocus && appRow.ListView.isCurrentItem)
+                        pressed: mouseArea.pressed
+                        pointerX: mouseArea.containsMouse ? (mouseArea.mouseX / appRow.width - 0.5) * 2 : 0
+                        iconSource: modelData.icon ? "image://icon/" + modelData.icon : ""
                         opacity: 0
 
                         SequentialAnimation on opacity {
@@ -305,16 +338,12 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        if (modelData && modelData.entry) {
-                            modelData.entry.execute();
-                            VisibleService.closeAllPanels();
-                        }
+                        container.currentIndex = index;
+                        container.launchApp(index);
                     }
                     onEntered: {
                         SoundService.playSound("hover");
-                        if (ListView.view) {
-                            ListView.view.currentIndex = index;
-                        }
+                        container.currentIndex = index;
                     }
                 }
             }
@@ -323,7 +352,7 @@ Rectangle {
         CustomText {
             visible: container.apps.length === 0
             name: "Không có kết quả"
-            anchors.centerIn: parent
+            Layout.alignment: Qt.AlignCenter
         }
     }
 
@@ -332,7 +361,6 @@ Rectangle {
         onActivated: {
             if (container.apps.length > 0) {
                 container.currentIndex = (container.currentIndex + 1) % container.apps.length;
-                appList.currentIndex = container.currentIndex;
             }
         }
     }
@@ -342,7 +370,6 @@ Rectangle {
         onActivated: {
             if (container.apps.length > 0) {
                 container.currentIndex = Math.max(container.currentIndex - 1, 0);
-                appList.currentIndex = container.currentIndex;
             }
         }
     }
@@ -352,21 +379,12 @@ Rectangle {
         onActivated: {
             if (container.apps.length > 0) {
                 container.currentIndex = (container.currentIndex + 1) % container.apps.length;
-                appList.currentIndex = container.currentIndex;
             }
         }
     }
 
     Shortcut {
         sequence: "Return"
-        onActivated: {
-            if (container.apps.length > 0 && container.currentIndex < container.apps.length) {
-                var item = container.apps[container.currentIndex];
-                if (item && item.entry) {
-                    item.entry.execute();
-                    VisibleService.closeAllPanels();
-                }
-            }
-        }
+        onActivated: container.launchApp(container.currentIndex)
     }
 }

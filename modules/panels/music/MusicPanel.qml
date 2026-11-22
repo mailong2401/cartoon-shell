@@ -85,7 +85,8 @@ PanelWindow {
       }
     }
     radius: ScalerService.s(Settings.appearance.radius1)
-    border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+    RetroFrame {}
+    border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
     color: theme.primary.background
     border.color: theme.button.border
 

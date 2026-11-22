@@ -12,7 +12,7 @@ Item {
         id: container
         anchors.fill: parent
         anchors.margins: ScalerService.s(2)
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
 
         color: {
             if (Settings.bar.style === "style1") {

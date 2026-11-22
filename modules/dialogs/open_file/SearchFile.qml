@@ -8,7 +8,7 @@ Rectangle {
   id: root
   Layout.fillWidth: true
   Layout.fillHeight: true
-  radius: ScalerService.s(12)
+  radius: StyleService.radius(12)
   color: theme.primary.dim_background
   border.color: theme.button.border
   property string currentPath : ""
@@ -31,7 +31,7 @@ Rectangle {
       palette.text: theme.primary.foreground       // màu chữ chính
       palette.placeholderText: theme.primary.dim_foreground  // sửa thành dim_foreground
       font.pixelSize: ScalerService.s(14)
-      font.family: "ComicShannsMono Nerd Font"
+      font.family: FontService.family
       text: root.currentPath.toString().replace("file://", "")
       background: Rectangle {
         color: "transparent"

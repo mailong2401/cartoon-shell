@@ -163,7 +163,7 @@ Item {
             palette.text: theme.primary.foreground
             font {
               pixelSize: ScalerService.s(14)
-              family: "ComicShannsMono Nerd Font"
+              family: FontService.family
             }
             background: Rectangle {
               color: "transparent"
@@ -239,7 +239,7 @@ Item {
                 color: theme.primary.foreground
                 font {
                   pixelSize: ScalerService.s(14)
-                  family: "ComicShannsMono Nerd Font"
+                  family: FontService.family
                 }
                 palette.text: theme.primary.foreground
                 background: Rectangle {
@@ -312,7 +312,7 @@ Item {
             delegate: Rectangle {
               width: ListView.view.width
               height: ScalerService.s(50)
-              radius: ScalerService.s(10)
+              radius: StyleService.radius(10)
               color: (ListView.isCurrentItem || locationResultMouseArea.containsMouse) ? Qt.rgba(theme.normal.blue.r, theme.normal.blue.g, theme.normal.blue.b, 0.15) : "transparent"
               border.color: (ListView.isCurrentItem || locationResultMouseArea.containsMouse) ? Qt.rgba(theme.normal.blue.r, theme.normal.blue.g, theme.normal.blue.b, 0.3) : "transparent"
               border.width: ScalerService.s(1)
@@ -332,7 +332,7 @@ Item {
                     color: theme.primary.foreground
                     font {
                       pixelSize: ScalerService.s(14)
-                      family: "ComicShannsMono Nerd Font"
+                      family: FontService.family
                       bold: true
                     }
                     width: parent.width
@@ -344,7 +344,7 @@ Item {
                     color: theme.primary.dim_foreground
                     font {
                       pixelSize: ScalerService.s(12)
-                      family: "ComicShannsMono Nerd Font"
+                      family: FontService.family
                     }
                     width: parent.width
                     elide: Text.ElideRight
@@ -385,7 +385,7 @@ Item {
         Rectangle {
           Layout.fillWidth: true
           Layout.preferredHeight: ScalerService.s(50)
-          radius: ScalerService.s(12)
+          radius: StyleService.radius(12)
           color: theme.button.text
           opacity: saveMouseArea.pressed ? 0.8 : 1
 
@@ -412,7 +412,7 @@ Item {
         Rectangle {
           Layout.fillWidth: true
           Layout.preferredHeight: ScalerService.s(50)
-          radius: ScalerService.s(12)
+          radius: StyleService.radius(12)
           color: theme.button.background
           opacity: cancelMouseArea.pressed ? 0.8 : 1
 

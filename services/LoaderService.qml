@@ -13,7 +13,7 @@ Item {
         active: true
         onLoaded: {
             item.visible = Qt.binding(function () {
-                true;
+                return true;
             });
         }
     }
@@ -22,7 +22,7 @@ Item {
         active: true
         onLoaded: {
             item.visible = Qt.binding(function () {
-                true;
+                return true;
             });
         }
     }
@@ -196,7 +196,6 @@ Item {
         source: "../modules/panels/launcher/LauncherPanel.qml"
         active: VisibleService.launcher
         onLoaded: {
-            item.visible = VisibleService.launcher;
             item.confirmRequested.connect(function (action, actionLabel) {
                 confirmDialog.show(action, actionLabel);
             });

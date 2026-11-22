@@ -9,6 +9,7 @@ CustomRectangle {
     Layout.fillWidth: true
     Layout.preferredHeight: ScalerService.s(32)
     radius: ScalerService.s(Settings.appearance.radius1)
+    RetroFrame {}
     color: theme.button.background
     RowLayout {
         anchors.fill: parent

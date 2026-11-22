@@ -6,6 +6,7 @@ import Quickshell.Io
 import Quickshell
 import qs.services
 import qs.components
+import qs.commons
 import "./system/" as Com
 
 Item {
@@ -21,7 +22,7 @@ Item {
     stdout: StdioCollector {
       id: outputCollector
     }
-    command: ["fastfetch", "--format", "json"]
+    command: ["python3", Directories.scriptsPath + "/system-info.py"]
     
     onExited: {
       try {
@@ -55,7 +56,7 @@ Item {
       
       // Uptime
       if (item.type === "Uptime" && item.result) {
-        info.uptime = formatUptime(item.result.uptime);
+        info.uptime = formatUptime(item.result.uptime / 1000);
       }
       
       // Host
@@ -66,7 +67,7 @@ Item {
       
       // CPU
       if (item.type === "CPU" && item.result) {
-        info.cpu = item.result.cpu || "Unknown";
+        info.cpu = item.result.cpu || item.result.cpuName || "Unknown";
         info.cpuCores = item.result.cores ? 
           item.result.cores.physical + " Cores • " + item.result.cores.logical + " Threads" : "Unknown";
         info.cpuFreq = item.result.frequency ? 
@@ -239,10 +240,17 @@ Item {
           anchors.centerIn: parent
           spacing: ScalerService.s(10)
           
-          Text {
-            text: "⏳"
-            font.pixelSize: ScalerService.s(32)
+          SettingsIcon {
+            id: loadingIcon
+            name: "refresh"
             anchors.horizontalCenter: parent.horizontalCenter
+            RotationAnimator on rotation {
+              from: 0
+              to: 360
+              duration: 1800
+              loops: Animation.Infinite
+              running: loadingIcon.visible
+            }
           }
           
           Text {
@@ -341,14 +349,14 @@ Item {
           Rectangle {
             Layout.fillWidth: true
             height: ScalerService.s(8)
-            radius: ScalerService.s(4)
+            radius: StyleService.radius(4)
             color: theme.normal.black
             Layout.topMargin: ScalerService.s(2)
             
             Rectangle {
               width: parent.width * ((root.systemInfo.memory?.percent || 0) / 100)
               height: parent.height
-              radius: ScalerService.s(4)
+              radius: StyleService.radius(4)
               color: {
                 var p = root.systemInfo.memory?.percent || 0;
                 if (p > 80) return theme.normal.red;
@@ -394,14 +402,14 @@ Item {
           Rectangle {
             Layout.fillWidth: true
             height: ScalerService.s(8)
-            radius: ScalerService.s(4)
+            radius: StyleService.radius(4)
             color: theme.normal.black
             Layout.topMargin: ScalerService.s(2)
             
             Rectangle {
               width: parent.width * ((root.systemInfo.disk?.percent || 0) / 100)
               height: parent.height
-              radius: ScalerService.s(4)
+              radius: StyleService.radius(4)
               color: {
                 var p = root.systemInfo.disk?.percent || 0;
                 if (p > 80) return theme.normal.red;

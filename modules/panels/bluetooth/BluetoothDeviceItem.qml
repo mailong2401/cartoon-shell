@@ -45,7 +45,7 @@ Rectangle {
         anchors.centerIn: parent
         width: parent.width - ScalerService.s(20)
         height: parent.height - ScalerService.s(20)
-        radius: ScalerService.s(8)
+        radius: StyleService.radius(8)
         color: theme.normal.yellow
         opacity: 0.3
 
@@ -68,7 +68,7 @@ Rectangle {
         Rectangle {
             width: ScalerService.s(46)
             height: ScalerService.s(46)
-            radius: ScalerService.s(23)
+            radius: StyleService.radius(23)
             color: modelData?.connected ? theme.normal.blue : theme.button.background
 
             Text {
@@ -86,8 +86,8 @@ Rectangle {
             Text {
                 text: modelData?.name || lang?.bluetooth?.no_devices || "Unknown Device"
                 color: theme.primary.foreground
-                font.pixelSize: ScalerService.s(16)
-                font.family: "ComicShannsMono Nerd Font"
+                font.pixelSize: FontService.pixelSize(16, FontService.family)
+                font.family: FontService.family
                 font.weight: Font.Medium
                 elide: Text.ElideRight
                 Layout.fillWidth: true
@@ -124,7 +124,7 @@ Rectangle {
             Rectangle {
                 width: ScalerService.s(32)
                 height: ScalerService.s(32)
-                radius: ScalerService.s(8)
+                radius: StyleService.radius(8)
                 color: theme.button.text
                 opacity: (modelData?.paired || modelData?.connecting) ? 1 : 0.5
                 enabled: !modelData?.pairing
@@ -178,7 +178,7 @@ Rectangle {
             Rectangle {
                 width: ScalerService.s(32)
                 height: ScalerService.s(32)
-                radius: ScalerService.s(8)
+                radius: StyleService.radius(8)
                 color: theme.button.text
                 opacity: modelData?.pairing ? 0.8 : 1
                 enabled: !modelData?.pairing

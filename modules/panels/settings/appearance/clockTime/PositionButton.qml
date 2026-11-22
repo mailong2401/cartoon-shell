@@ -11,7 +11,7 @@ Rectangle {
 
   width: ScalerService.s(80)
   height: ScalerService.s(40)
-  radius: ScalerService.s(8)
+  radius: StyleService.radius(8)
   color: isSelected ? theme.button.text : (mouseArea.containsMouse ? theme.button.background_select : theme.button.background)
   border.color: isSelected ? theme.button.text : (mouseArea.containsPress ? theme.button.border_select : theme.button.border)
   border.width: ScalerService.s(2)
@@ -20,7 +20,7 @@ Rectangle {
     text: label
     color: isSelected ? theme.primary.background : theme.primary.foreground
     font {
-      family: "ComicShannsMono Nerd Font"
+      family: FontService.family
       pixelSize: ScalerService.s(14)
       bold: isSelected
     }

@@ -88,7 +88,7 @@ Item {
           id: itemBg
           anchors.fill: parent
           anchors.margins: ScalerService.s(5)
-          radius: ScalerService.s(8)
+          radius: StyleService.radius(8)
           color: theme.button.background
           border.width: root.selectedFile === fileUrl  ? ScalerService.s(3) : ScalerService.s(1)
           border.color: root.selectedFile === fileUrl ? theme.button.text : theme.button.border
@@ -97,18 +97,17 @@ Item {
             anchors.centerIn: parent
             spacing: ScalerService.s(5)
 
-            Image {
+            ThemedIcon {
               id: itemIcon
               Layout.alignment: Qt.AlignHCenter
 
-              source: getFileIcon(fileName, fileIsDir,fileUrl)
+              iconSource: getFileIcon(fileName, fileIsDir,fileUrl)
+              themeEnabled: fileIsDir || !root.checkImage(fileName.split('.').pop().toLowerCase())
               Layout.preferredWidth: ScalerService.s(52)
               Layout.preferredHeight: ScalerService.s(52)
               fillMode: Image.PreserveAspectFit
               asynchronous: true
               cache: false
-              smooth: true
-              mipmap: true
 
             }
 

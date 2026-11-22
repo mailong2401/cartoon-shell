@@ -40,7 +40,6 @@ Item {
                     if (Array.isArray(data))
                         root.listAppCpu = data;
                 } catch (e) {
-                    console.log("Parse CPU process error:", e);
                 }
             }
         }

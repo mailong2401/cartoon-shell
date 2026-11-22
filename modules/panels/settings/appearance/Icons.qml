@@ -20,26 +20,24 @@ Item {
             easing.type: Easing.Linear
         }
     }
-    ListView {
+    ScrollView {
         id: scrollView
         anchors.fill: parent
         clip: true
         anchors.margins: ScalerService.s(20)
-        flickableDirection: Flickable.VerticalFlick
-        boundsBehavior: Flickable.StopAtBounds
-        focus: true
-        contentHeight: mainLayout.implicitHeight
+        contentWidth: availableWidth
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
 
-        model: 1
-        delegate: ColumnLayout {
+        ColumnLayout {
             id: mainLayout
-            width: scrollView.width
+            width: scrollView.availableWidth
             spacing: ScalerService.s(25)
 
             HeaderSettings {
-                name: "Icons Settings"
+                name: LanguageService.translations?.appearance?.icon_settings_title || "Icons Settings"
                 Layout.fillWidth: true
             }
+            Com.IconThemeSettings {}
             Com.StyleIconSettings {}
             Com.IconWorkspace {
                 Layout.fillWidth: true

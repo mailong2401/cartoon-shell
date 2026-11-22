@@ -4,6 +4,7 @@ import QtQuick.Controls
 import Quickshell.Services.Pipewire
 import qs.components
 import qs.services
+import qs.commons
 
 ColumnLayout {
     required property PwNode node
@@ -26,22 +27,20 @@ ColumnLayout {
             id: icon
             width: ScalerService.s(24)
             height: ScalerService.s(24)
-            radius: ScalerService.s(4)
+            radius: StyleService.radius(4)
             color: theme.button.background
 
-            Image {
+            ThemedIcon {
                 anchors.fill: parent
                 anchors.margins: ScalerService.s(2)
-                source: {
+                iconSource: {
                     const iconName = node.properties["application.icon-name"];
                     if (iconName) {
                         return `image://icon/${iconName}`;
                     } else {
-                        return "../../../assets/volume/volume.png";
+                        return Directories.assetsPath + "/volume/volume.png";
                     }
                 }
-                sourceSize.width: ScalerService.s(20)
-                sourceSize.height: ScalerService.s(20)
                 fillMode: Image.PreserveAspectFit
             }
         }
@@ -130,7 +129,7 @@ ColumnLayout {
                 implicitHeight: ScalerService.s(6)
                 width: volumeSlider.availableWidth
                 height: implicitHeight
-                radius: ScalerService.s(3)
+                radius: StyleService.radius(3)
                 color: theme.button.background
 
                 // Progress fill
@@ -147,7 +146,7 @@ ColumnLayout {
                             return theme.normal.yellow;
                         return theme.normal.blue;
                     }
-                    radius: ScalerService.s(3)
+                    radius: StyleService.radius(3)
                     Behavior on color {
                         ColorAnimation {
                             duration: 200
@@ -162,7 +161,7 @@ ColumnLayout {
                     x: parent.width - width
                     width: ScalerService.s(3)
                     height: parent.height + ScalerService.s(2)
-                    radius: ScalerService.s(1.5)
+                    radius: StyleService.radius(1.5)
                     color: theme.normal.red
                     border.color: theme.bright.red
                     border.width: ScalerService.s(1)
@@ -174,7 +173,7 @@ ColumnLayout {
                 y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
                 implicitWidth: ScalerService.s(16)
                 implicitHeight: ScalerService.s(16)
-                radius: ScalerService.s(8)
+                radius: StyleService.radius(8)
                 color: volumeSlider.pressed ? theme.normal.blue : theme.primary.background
                 border.color: node.audio.muted ? theme.normal.black : node.audio.volume > 1.0 ? theme.normal.red : node.audio.volume > 0.8 ? theme.normal.yellow : theme.normal.blue
                 border.width: ScalerService.s(2)
@@ -184,7 +183,7 @@ ColumnLayout {
                     anchors.centerIn: parent
                     width: ScalerService.s(4)
                     height: ScalerService.s(4)
-                    radius: ScalerService.s(2)
+                    radius: StyleService.radius(2)
                     color: theme.primary.foreground
                     opacity: volumeSlider.pressed ? 1.0 : 0.7
                 }
@@ -210,13 +209,13 @@ ColumnLayout {
         visible: node.audio.peak > 0.01
         Layout.fillWidth: true
         Layout.preferredHeight: ScalerService.s(2)
-        radius: ScalerService.s(1)
+        radius: StyleService.radius(1)
         color: theme.button.background
 
         Rectangle {
             width: parent.width * Math.min(node.audio.peak, 1.0)
             height: parent.height
-            radius: ScalerService.s(1)
+            radius: StyleService.radius(1)
             color: {
                 const peak = node.audio.peak;
                 if (peak > 0.9)

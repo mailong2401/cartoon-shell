@@ -1,0 +1,26 @@
+{
+  "name": "Retro Pixel",
+  "type": "light",
+  "primary": {
+    "background": "#d4d0c8", "foreground": "#242521",
+    "dim_background": "#eeeeeb", "dim_foreground": "#60615b",
+    "bright_foreground": "#3159b9"
+  },
+  "button": {
+    "background": "#d4d0c8", "text": "#242521",
+    "background_select": "#b9d5df", "border": "#73756d", "border_select": "#3159b9"
+  },
+  "cursor": { "cursor": "#242521", "text": "#ffffff" },
+  "normal": {
+    "black": "#30322e", "red": "#b34a45", "green": "#618d3c", "yellow": "#bd9334",
+    "blue": "#3159b9", "magenta": "#8a638b", "cyan": "#477d83", "white": "#eeeeeb"
+  },
+  "bright": {
+    "black": "#62655d", "red": "#ca6254", "green": "#87b960", "yellow": "#e8c76a",
+    "blue": "#638bd2", "magenta": "#b387b6", "cyan": "#87b7bf", "white": "#ffffff"
+  },
+  "retro": {
+    "highlight": "#ffffff", "light": "#efeee9", "shadow": "#85867e", "dark": "#40423c",
+    "title": "#3159b9", "title_text": "#ffffff", "desktop": "#a6cbd0"
+  }
+}

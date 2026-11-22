@@ -37,7 +37,7 @@ Item {
       anchors.fill: parent
       color: "transparent"
       opacity: 0.1
-      radius: ScalerService.s(12)
+      radius: StyleService.radius(12)
 
       Canvas {
         anchors.fill: parent
@@ -90,7 +90,7 @@ Item {
       Rectangle {
         width: root.animationProgress > 0.25 ? ScalerService.s(8) : 0
         height: root.animationProgress > 0.25 ? ScalerService.s(8) : 0
-        radius: ScalerService.s(4)
+        radius: StyleService.radius(4)
         color: ramService.memPercent > 80 ? theme.normal.red : ramService.memPercent > 60 ? theme.normal.yellow : theme.normal.green
         opacity: root.animationProgress > 0.2 ? 1 : 0
         Behavior on color {
@@ -151,13 +151,13 @@ Item {
         Rectangle {
           Layout.fillWidth: true
           height: ScalerService.s(20)
-          radius: ScalerService.s(10)
+          radius: StyleService.radius(10)
           color: theme.primary.dim_background
 
           Rectangle {
             width: parent.width * (ramService.memPercent / 100)
             height: parent.height
-            radius: ScalerService.s(10)
+            radius: StyleService.radius(10)
             color: getUsageColor(ramService.memPercent)
             Behavior on width {
               NumberAnimation {
@@ -266,14 +266,14 @@ Item {
         Rectangle {
           Layout.fillWidth: true
           height: ScalerService.s(14)
-          radius: ScalerService.s(7)
+          radius: StyleService.radius(7)
           color: theme.primary.dim_background
           opacity: ramService.swapTotal > 0 ? 1 : 0.3
 
           Rectangle {
             width: parent.width * (ramService.swapPercent / 100)
             height: parent.height
-            radius: ScalerService.s(7)
+            radius: StyleService.radius(7)
             color: getUsageColor(ramService.swapPercent)
 
             Behavior on width {
@@ -326,7 +326,7 @@ Item {
   Rectangle {
     anchors.fill: parent
     color: theme.primary.background
-    radius: ScalerService.s(12)
+    radius: StyleService.radius(12)
     opacity: dataLoaded ? 0 : 1
     visible: opacity > 0
 

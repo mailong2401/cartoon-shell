@@ -38,11 +38,12 @@ Singleton {
     if (!lang || lang === "")
     lang = fallbackLang;
 
+    if (languageReader.path === languagesDir + "/" + lang + ".json" && (root.loading || Object.keys(root.translations).length > 0))
+      return;
     root.loading = true;
     root.currentLanguage = lang;
 
     const path = languagesDir + "/" + lang + ".json";
-    languageReader.path = "";
     languageReader.path = path;
   }
 

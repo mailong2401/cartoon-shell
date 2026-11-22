@@ -81,7 +81,8 @@ Item {
                 id: contentWeather
                 anchors.centerIn: parent
                 IconImage {
-                    path: WeatherService.getWeatherIcon(WeatherService.dataModel.current.condition.code, WeatherService.dataModel.current.is_day)
+                    path: WeatherService.dataModel?.current?.condition
+                        ? WeatherService.getWeatherIcon(WeatherService.dataModel.current.condition.code, WeatherService.dataModel.current.is_day) : ""
                     size: "normal"
                     opacity: root.animationProgress > 0.4 ? 1 : 0
                 }
@@ -89,7 +90,7 @@ Item {
                 ColumnLayout {
                     spacing: ScalerService.s(1)
                     CustomText {
-                        name: `${WeatherService.dataModel.current.temp_c}°C` || "Loading..."
+                        name: WeatherService.dataModel?.current?.temp_c !== undefined ? `${WeatherService.dataModel.current.temp_c}°C` : "..."
                         Layout.alignment: Qt.AlignVCenter
                         size: "small"
                         opacity: root.animationProgress > 0.45 ? 1 : 0
@@ -98,7 +99,7 @@ Item {
                         id: textCondition
 
                         opacity: root.animationProgress > 0.5 ? 1 : 0
-                        name: WeatherService.dataModel.current.condition.text.slice(0, 15) || "..."
+                        name: WeatherService.dataModel?.current?.condition?.text?.slice(0, 15) || "..."
                         size: "xs"
                         elide: Text.ElideRight
                         maximumLineCount: 1

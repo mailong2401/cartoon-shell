@@ -36,7 +36,7 @@ ColumnLayout {
         id: parent_progress_bar
         Layout.fillWidth: true
         Layout.preferredHeight: ScalerService.s(4)
-        radius: ScalerService.s(2)
+        radius: StyleService.radius(2)
         color: theme.primary.dim_background
         opacity: root.animationProgress > 0.5 ? 1 : 0
         Behavior on opacity {
@@ -49,7 +49,7 @@ ColumnLayout {
             id: progress_bar
             width: root.animationProgress > 1.2 ? parent.width * Players.getProgress() : 0
             height: parent.height
-            radius: ScalerService.s(2)
+            radius: StyleService.radius(2)
             color: theme.button.text
             opacity: root.animationProgress > 0.9 ? 1 : 0
             Behavior on opacity {

@@ -270,7 +270,7 @@ Item {
                                         easing.type: Easing.OutCubic
                                     }
                                 }
-                                radius: ScalerService.s(10)
+                                radius: StyleService.radius(10)
                                 color: Settings.general.lang === modelData.code ? Qt.alpha(theme.button.text, 0.6) : (langMouseArea.containsMouse ? Qt.alpha(theme.button.background_select, 0.6) : Qt.alpha(theme.button.background, 0.6))
                                 border.color: Settings.general.lang === modelData.code ? Qt.alpha(theme.button.text, 0.6) : (langMouseArea.containsPress ? Qt.alpha(theme.button.border_select, 0.6) : Qt.alpha(theme.button.border, 0.6))
                                 border.width: Settings.appearance.enableBorder ? ScalerService.s(2) : 0
@@ -343,7 +343,7 @@ Item {
                                     visible: Settings.general.lang === modelData.code
                                     width: ScalerService.s(18)
                                     height: ScalerService.s(18)
-                                    radius: ScalerService.s(9)
+                                    radius: StyleService.radius(9)
                                     color: theme.button.text
                                     anchors.top: parent.top
                                     anchors.right: parent.right
@@ -364,7 +364,7 @@ Item {
                                         }
                                     }
 
-                                    IconText {
+                                    SettingsIcon {
                                         name: "check"
                                         size: "xs"
                                         textColor: theme.primary.background

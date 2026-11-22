@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Window
 import QtQuick.Layouts
 import qs.services
 import qs.components
@@ -14,7 +15,7 @@ Rectangle {
 
   Timer {
     interval: 64
-    running: true
+    running: waterFillContainer.visible && (waterFillContainer.Window.window?.visible ?? false)
     repeat: true
     onTriggered: {
       phase1 += 0.05

@@ -18,6 +18,7 @@ Rectangle {
     signal wheel(var event)
 
     color: "transparent"
+    RetroFrame { sunken: mouseArea.pressed }
 
     implicitWidth: maxSize
     implicitHeight: maxSize
@@ -39,7 +40,7 @@ Rectangle {
         }
     }
 
-    Text {
+    IconText {
         id: iconText
         anchors.centerIn: parent
 
@@ -49,8 +50,9 @@ Rectangle {
         renderType: Text.NativeRendering
         font.family: root.fontFamily
 
-        text: root.name
-        color: root.hovered ? Qt.lighter(root.textColor, 1.2) : root.textColor
+        name: root.name
+        fontFamily: root.fontFamily
+        textColor: root.hovered ? Qt.lighter(root.textColor, 1.2) : root.textColor
 
         Behavior on font.pixelSize {
             NumberAnimation {

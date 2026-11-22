@@ -64,7 +64,7 @@ Item {
 
         onPressed: mouse => {
             if (mouse.button === Qt.RightButton) {
-                toggleMute();
+                BrightnessService.showOsd();
                 mouse.accepted = true;
             } else {
                 mouse.accepted = false;

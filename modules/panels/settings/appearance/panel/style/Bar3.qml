@@ -11,7 +11,7 @@ Item {
     CustomRectangle {
         id: container
         anchors.fill: parent
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
         anchors.margins: ScalerService.s(2)
 
         color: {
@@ -28,7 +28,8 @@ Item {
             anchors.fill: parent
             opacity: Settings.bar.style === "style3" ? 0.6 : 1
             CustomRectangle {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
                 color: theme.primary.background
                 RowLayout {
                     anchors.fill: parent

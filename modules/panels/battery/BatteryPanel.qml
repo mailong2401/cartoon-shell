@@ -87,7 +87,8 @@ Item {
       }
     }
     radius: ScalerService.s(Settings.appearance.radius1)
-    border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
+    RetroFrame {}
+    border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(1) : 0
     color: theme.primary.background
     border.color: theme.button.border
 
@@ -96,7 +97,7 @@ Item {
       anchors.fill: parent
       color: "transparent"
       opacity: 0.1
-      radius: ScalerService.s(12)
+      radius: StyleService.radius(12)
 
       Canvas {
         anchors.fill: parent
@@ -175,13 +176,13 @@ Item {
       Rectangle {
         Layout.fillWidth: true
         height: ScalerService.s(12)
-        radius: ScalerService.s(6)
+        radius: StyleService.radius(6)
         color: batteryBackgroundColor
 
         Rectangle {
           width: parent.width * (root.batteryPercent / 100)
           height: parent.height
-          radius: ScalerService.s(6)
+          radius: StyleService.radius(6)
           gradient: Gradient {
             GradientStop {
               position: 0.0
@@ -272,7 +273,7 @@ Item {
   Rectangle {
     anchors.fill: parent
     color: theme.primary.background
-    radius: ScalerService.s(12)
+    radius: StyleService.radius(12)
     opacity: dataLoaded ? 0 : 1
     visible: opacity > 0
 

@@ -43,7 +43,7 @@ Item {
           id: songText
           text: Players.mprisPlayer?.trackTitle ?? "Not Playing"
           color: theme.primary.foreground
-          font.family: "ComicShannsMono Nerd Font"
+          font.family: FontService.family
           font.pixelSize: ScalerService.s(16)
           opacity: root.animationProgress > 0.25 ? 1 : 0
 

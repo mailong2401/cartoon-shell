@@ -40,7 +40,7 @@ Item {
       Layout.fillWidth: true
       Layout.preferredHeight: ScalerService.s(45)
       color: Qt.alpha(theme.primary.dim_background,0.5)
-      radius: ScalerService.s(8)
+      radius: StyleService.radius(8)
 
       RowLayout {
         anchors {

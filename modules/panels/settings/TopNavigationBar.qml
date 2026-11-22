@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import qs.services
 import qs.components
@@ -8,6 +9,7 @@ Rectangle {
     id: root
     property real animationProgress: 0
     property int indexCategory: 0
+    property int selectedIndex: 0
     signal currentTab(int index)
     property var listCategory: [
         {
@@ -115,7 +117,7 @@ Rectangle {
     }
 
     color: Qt.alpha(theme.button.background, 0.6)
-    radius: ScalerService.s(12)
+    radius: StyleService.radius(12)
 
     RowLayout {
         anchors.fill: parent
@@ -130,10 +132,36 @@ Rectangle {
 
             delegate: Item {
                 id: minimalDelegate
+                objectName: "settings-tab-" + modelData.category
                 Layout.fillHeight: true
                 Layout.preferredWidth: ScalerService.s(42)
 
-                property bool selected: root.currentTab === index
+                readonly property bool selected: root.selectedIndex === index
+                readonly property string label: LanguageService.translations.settings?.navigation?.[modelData.category] || modelData.name
+                Accessible.role: Accessible.PageTab
+                Accessible.name: label
+                Accessible.selected: selected
+                activeFocusOnTab: true
+                Keys.onReturnPressed: activate()
+                Keys.onSpacePressed: activate()
+
+                function activate() {
+                    SoundService.playSound("pick");
+                    root.currentTab(index);
+                }
+
+                ToolTip.visible: mouseArea.containsMouse || activeFocus
+                ToolTip.text: label
+                ToolTip.delay: 450
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: StyleService.radius(6)
+                    color: minimalDelegate.selected || mouseArea.containsMouse
+                        ? theme.button.background_select : "transparent"
+                    border.width: minimalDelegate.selected || minimalDelegate.activeFocus ? ScalerService.s(1) : 0
+                    border.color: theme.button.border_select
+                }
 
                 // Hiệu ứng scale
                 scale: mouseArea.containsPress ? 0.95 : 1.0
@@ -144,12 +172,13 @@ Rectangle {
                 }
 
                 // Icon
-                IconImage {
+                SettingsIcon {
                     anchors.centerIn: parent
                     path: modelData.image
+                    name: modelData.icon
+                    textColor: theme.button.text
                     opacity: 0
-                    size: "large"
-                    visible: Settings.appearance.styleIcons === "image"
+                    size: "normal"
                     SequentialAnimation on opacity {
                         running: root.animationProgress > 0.4
 
@@ -164,11 +193,6 @@ Rectangle {
                         }
                     }
                 }
-                IconText {
-                    name: modelData.icon
-                    textColor: theme.button.text
-                    visible: Settings.appearance.styleIcons === "icon"
-                }
 
                 MouseArea {
                     id: mouseArea
@@ -176,10 +200,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
 
-                    onClicked: {
-                        SoundService.playSound("pick");
-                        root.currentTab(index);
-                    }
+                    onClicked: minimalDelegate.activate()
                 }
             }
         }

@@ -122,7 +122,7 @@ Item {
             duration: 200
           }
         }
-        radius: ScalerService.s(6)
+        radius: StyleService.radius(6)
 
         RowLayout {
           anchors.fill: parent
@@ -213,7 +213,7 @@ Item {
               ? Qt.alpha(theme.primary.background, 0.5)
               : Qt.alpha(theme.primary.dim_background, 0.5)
 
-              radius: ScalerService.s(6)
+              radius: StyleService.radius(6)
               border.color: Qt.lighter(color, 1.1)
               border.width: ScalerService.s(1)
 
@@ -322,7 +322,7 @@ Item {
                 }
 
                 height: ScalerService.s(3)
-                radius: ScalerService.s(1.5)
+                radius: StyleService.radius(1.5)
                 color: theme.primary.dim_background
 
                 Rectangle {
@@ -331,7 +331,7 @@ Item {
                   : 0
 
                   height: parent.height
-                  radius: ScalerService.s(1.5)
+                  radius: StyleService.radius(1.5)
                   color: getPercentageColor(modelData.percent)
 
                   Behavior on width {
@@ -355,7 +355,7 @@ Item {
         Layout.fillWidth: true
         height: ScalerService.s(60)
         color: theme.button.background
-        radius: ScalerService.s(8)
+        radius: StyleService.radius(8)
         opacity: root.animationProgress > 0.6 ? 1 : 0
         Behavior on opacity {
           NumberAnimation {

@@ -11,9 +11,10 @@ Rectangle {
     property bool isBold: false
     property bool hovered: false
     property color textColor: theme.button.text
-    property string fontFamily: Settings.appearance.font
+    property string fontFamily: FontService.family
 
-    radius: ScalerService.s(8)
+    radius: StyleService.radius(8)
+    RetroFrame { sunken: root.hovered }
 
     border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
     border.color: root.hovered ? theme.button.border_select : theme.button.border
@@ -29,22 +30,24 @@ Rectangle {
         anchors.centerIn: parent
 
         // Font configuration
-        font.family: root.fontFamily
+        font.family: FontService.textFamily(text, root.fontFamily)
+        font.hintingPreference: Font.PreferFullHinting
+        renderType: Text.NativeRendering
         font.bold: root.isBold
         font.pixelSize: {
             switch (root.size) {
             case "xs":
-                return ScalerService.s(16);
+                return FontService.pixelSize(16, root.fontFamily);
             case "small":
-                return ScalerService.s(22);
+                return FontService.pixelSize(22, root.fontFamily);
             case "normal":
-                return ScalerService.s(28);
+                return FontService.pixelSize(28, root.fontFamily);
             case "large":
-                return ScalerService.s(52);
+                return FontService.pixelSize(52, root.fontFamily);
             case "xl":
-                return ScalerService.s(64);
+                return FontService.pixelSize(64, root.fontFamily);
             default:
-                return ScalerService.s(40);
+                return FontService.pixelSize(40, root.fontFamily);
             }
         }
 

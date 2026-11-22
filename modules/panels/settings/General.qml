@@ -39,6 +39,7 @@ Item {
         // Top Navigation Bar
         Bar.TopNavigationBar {
             animationProgress: root.animationProgress
+            selectedIndex: root.currentTab
             indexCategory: 0
             onCurrentTab: function (index) {
                 root.currentTab = index;
@@ -74,7 +75,7 @@ Item {
                         text: lang?.general?.date_time || "Date & Time"
                         color: theme.primary.foreground
                         font {
-                            family: "ComicShannsMono Nerd Font"
+                            family: FontService.family
                             pixelSize: ScalerService.s(24)
                             bold: true
                         }
@@ -112,7 +113,7 @@ Item {
                         text: lang?.general?.session || "Session"
                         color: theme.primary.foreground
                         font {
-                            family: "ComicShannsMono Nerd Font"
+                            family: FontService.family
                             pixelSize: ScalerService.s(24)
                             bold: true
                         }
@@ -150,7 +151,7 @@ Item {
                         text: lang?.general?.behavior || "Behavior"
                         color: theme.primary.foreground
                         font {
-                            family: "ComicShannsMono Nerd Font"
+                            family: FontService.family
                             pixelSize: ScalerService.s(24)
                             bold: true
                         }
@@ -188,7 +189,7 @@ Item {
                         text: lang?.general?.notifications || "Notifications"
                         color: theme.primary.foreground
                         font {
-                            family: "ComicShannsMono Nerd Font"
+                            family: FontService.family
                             pixelSize: ScalerService.s(24)
                             bold: true
                         }
@@ -226,7 +227,7 @@ Item {
                         text: lang?.general?.privacy || "Privacy"
                         color: theme.primary.foreground
                         font {
-                            family: "ComicShannsMono Nerd Font"
+                            family: FontService.family
                             pixelSize: ScalerService.s(24)
                             bold: true
                         }
@@ -252,7 +253,4 @@ Item {
         }
     }
 
-    Component.onCompleted: {
-        console.log("GeneralSettings loaded");
-    }
 }

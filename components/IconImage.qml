@@ -5,7 +5,9 @@ import qs.commons
 import qs.services
 
 Item {
+    id: root
     property var path: ""
+    property string iconTheme: IconThemeService.themeName
 
     // xs | small | normal | large | xl
     property string size: "normal"
@@ -51,14 +53,13 @@ Item {
     Layout.preferredWidth: width
     Layout.preferredHeight: height
 
-    Image {
+    ThemedIcon {
         anchors.fill: parent
-        anchors.margins: ScalerService.s(2)
+        anchors.margins: root.iconTheme === "pixel" ? 0 : ScalerService.s(2)
 
-        source: Directories.assetsPath + "/" + path
+        iconSource: path ? Directories.assetsPath + "/" + String(path).replace(/^\/+/, "") : ""
+        iconTheme: root.iconTheme
 
         fillMode: Image.PreserveAspectFit
-        smooth: true
-        mipmap: true
     }
 }

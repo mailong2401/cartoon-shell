@@ -1,8 +1,10 @@
 import QtQuick
+import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
+import Quickshell.Wayland
 import qs.services
 import qs.commons
 import qs.components
@@ -13,7 +15,21 @@ import "./" as LauncherComponents
 
 PanelWindow {
     id: root
+    objectName: "launcherPanel"
+    visible: VisibleService.launcher
+    readonly property bool settingsExpanded: VisibleService.setting && VisibleService.fullsetting
     property real animationProgress: 0
+    property real iconIdlePhase: 0
+    readonly property bool iconMotionEnabled: visible && animationProgress > 0.8
+    NumberAnimation {
+        target: root
+        property: "iconIdlePhase"
+        from: 0
+        to: 1
+        duration: 5200
+        loops: Animation.Infinite
+        running: root.iconMotionEnabled
+    }
     SequentialAnimation on animationProgress {
         running: true
 
@@ -40,7 +56,8 @@ PanelWindow {
         }
     }
     color: "transparent"
-    focusable: true
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+    readonly property bool inputWindowActive: searchBox.Window.active
 
     signal confirmRequested(string action, string actionLabel)
 
@@ -61,33 +78,34 @@ PanelWindow {
     // Sửa hàm closePanel
 
     function togglePanel() {
-        root.visible = !launcherPanel.visible;
-        if (root.visible) {
-            openLauncher();
-        }
+        VisibleService.togglePanel("launcher");
+    }
+
+    function closePanel() {
+        VisibleService.closeAllPanels();
     }
 
     anchors {
         // Xác định vị trí anchor dựa trên position của bar
-        left: (Settings.bar.position === "left" || Settings.bar.position === "top" || Settings.bar.position === "bottom")
-        right: Settings.bar.position === "right"
-        top: (Settings.bar.position === "top" || Settings.bar.position === "left" || Settings.bar.position === "right")
-        bottom: Settings.bar.position === "bottom"
+        left: root.settingsExpanded || (Settings.bar.position === "left" || Settings.bar.position === "top" || Settings.bar.position === "bottom")
+        right: root.settingsExpanded || Settings.bar.position === "right"
+        top: root.settingsExpanded || (Settings.bar.position === "top" || Settings.bar.position === "left" || Settings.bar.position === "right")
+        bottom: root.settingsExpanded || Settings.bar.position === "bottom"
     }
 
     margins {
-        top: Settings.bar.position === "top" || Settings.bar.position === "left" || Settings.bar.position === "right" ? ScalerService.s(10) : 0
-        bottom: Settings.bar.position === "bottom" ? ScalerService.s(10) : 0
-        left: (Settings.bar.position === "left" || Settings.bar.position === "top" || Settings.bar.position === "bottom") ? ScalerService.s(10) : 0
-        right: Settings.bar.position === "right" ? ScalerService.s(10) : 0
+        top: root.settingsExpanded || Settings.bar.position === "top" || Settings.bar.position === "left" || Settings.bar.position === "right" ? ScalerService.s(10) : 0
+        bottom: root.settingsExpanded || Settings.bar.position === "bottom" ? ScalerService.s(10) : 0
+        left: root.settingsExpanded || (Settings.bar.position === "left" || Settings.bar.position === "top" || Settings.bar.position === "bottom") ? ScalerService.s(10) : 0
+        right: root.settingsExpanded || Settings.bar.position === "right" ? ScalerService.s(10) : 0
     }
 
     // Focus scope để quản lý focus
     Rectangle {
-        anchors.top: Settings.bar.position == "top" ? parent.top : false
-        anchors.left: Settings.bar.position == "left" ? parent.left : false
-        anchors.bottom: Settings.bar.position === "bottom" ? parent.bottom : false
-        anchors.right: Settings.bar.position === "right" ? parent.right : false
+        anchors.top: Settings.bar.position === "top" ? parent.top : undefined
+        anchors.left: Settings.bar.position !== "right" ? parent.left : undefined
+        anchors.bottom: Settings.bar.position === "bottom" ? parent.bottom : undefined
+        anchors.right: Settings.bar.position === "right" ? parent.right : undefined
         implicitWidth: root.animationProgress > 0 ? parent.width : 0
         implicitHeight: root.animationProgress > 0 ? parent.height : 0
         Behavior on implicitHeight {
@@ -116,9 +134,10 @@ PanelWindow {
             }
         }
         radius: ScalerService.s(Settings.appearance.radius1)
+        RetroFrame {}
         color: theme.primary.background
         border.color: theme.button.border
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
 
         ColumnLayout {
             anchors.fill: parent
@@ -128,7 +147,7 @@ PanelWindow {
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: {
-                        if (VisibleService.fullsetting && settingsPanelVisible) {
+                        if (root.settingsExpanded) {
                             return ScalerService.s(20); // Margin lớn hơn khi full screen
                         }
                         return ScalerService.s(16);
@@ -137,6 +156,8 @@ PanelWindow {
 
                     LauncherComponents.Sidebar {
                         id: sidebar
+                        iconIdlePhase: root.iconIdlePhase
+                        iconMotionEnabled: root.iconMotionEnabled
                         visible: !(VisibleService.fullsetting && VisibleService.setting)
                         onConfirmRequested: (action, actionLabel) => {
                             root.confirmRequested(action, actionLabel);
@@ -150,7 +171,7 @@ PanelWindow {
                         active: VisibleService.setting
                         source: "../settings/SettingsPanel.qml"
                         onLoaded: {
-                            item.root = launcherPanel;
+                            item.launcherPanel = root;
                             item.visible = Qt.binding(function () {
                                 return VisibleService.setting;
                             });
@@ -178,6 +199,8 @@ PanelWindow {
 
                         LauncherComponents.LauncherSearch {
                             id: searchBox
+                            iconIdlePhase: root.iconIdlePhase
+                            iconMotionEnabled: root.iconMotionEnabled
                             onSearchChanged: text => launcherList.runSearch(text)
                             onAccepted: text => launcherList.runSearch(text)
                             opacity: root.animationProgress > 0.3 ? 1 : 0
@@ -190,6 +213,8 @@ PanelWindow {
 
                         LauncherComponents.LauncherList {
                             id: launcherList
+                            iconIdlePhase: root.iconIdlePhase
+                            iconMotionEnabled: root.iconMotionEnabled
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             opacity: root.animationProgress > 0.4 ? 1 : 0
@@ -207,24 +232,27 @@ PanelWindow {
     }
 
     // Khi panel trở nên visible, focus vào search field
-    onVisibleChanged: {
-        if (visible && rootVisible) {
-            Qt.callLater(function () {
-                if (searchBox && searchBox.searchField) {
-                    searchBox.searchField.forceActiveFocus();
-                    searchBox.searchField.selectAll();
-                }
-            });
+    function updateSearchFocus() {
+        if (visible && inputWindowActive && !VisibleService.setting) {
+            searchBox.searchField.forceActiveFocus();
+        } else {
+            searchBox.searchField.focus = false;
         }
+    }
+
+    onInputWindowActiveChanged: { if (inputWindowActive) updateSearchFocus(); }
+    onVisibleChanged: { if (!visible) searchBox.searchField.focus = false; }
+    Connections {
+        target: VisibleService
+        function onSettingChanged() { root.updateSearchFocus(); }
     }
 
     Shortcut {
         sequence: "Escape"
-        onActivated: VisibleService.togglePanel("launcher")
+        onActivated: {
+            if (root.settingsExpanded) VisibleService.fullsetting = false;
+            else VisibleService.togglePanel("launcher");
+        }
     }
 
-    Component.onCompleted: {
-        // Đảm bảo panel không visible khi khởi động
-        visible = false;
-    }
 }

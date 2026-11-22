@@ -26,6 +26,19 @@ Singleton {
     property var backend: null
     property string displayCachePath: Directories.shellDisplayCachePath
 
+    function getDisplayScale(name) {
+        const scale = Number(displayScales[name]?.scale);
+        if (Number.isFinite(scale) && scale > 0)
+            return scale;
+        const screen = Quickshell.screens.find(screen => screen.name === name);
+        return screen?.devicePixelRatio || 1;
+    }
+
+    function onDisplayScalesUpdated(displays) {
+        if (JSON.stringify(displayScales) !== JSON.stringify(displays))
+            displayScales = displays;
+    }
+
     // --- BỔ SUNG STATE & LOGIC CHO WORKSPACE UI ---
     property var uiWorkspaces: []
     property string activeWorkspace: "1"
@@ -58,7 +71,7 @@ Singleton {
             root.displayScalesLoaded = true;
         }
         onAdapterUpdated: {
-            writeAdapter();
+            if (root.displayScalesLoaded) writeAdapter();
         }
 
         JsonAdapter {
@@ -81,8 +94,8 @@ Singleton {
         } else if (swaySock && swaySock.length > 0) {
             isSway = true;
         } else {
-            isNiri = true;
-            backendLoader.sourceComponent = niriComponent;
+            // No compositor backend is available in a headless test session.
+            backend = null;
         }
     }
 

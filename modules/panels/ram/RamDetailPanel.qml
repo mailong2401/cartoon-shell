@@ -76,7 +76,8 @@ PanelWindow {
         color: theme.primary.background
         border.color: theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
 
         Behavior on implicitHeight {
             NumberAnimation {

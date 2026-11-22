@@ -1,56 +1,24 @@
 import QtQuick
-import QtQuick.Layouts
-import Quickshell
-import qs.services
 import qs.commons
-import qs.components
+import qs.services
 import "../../widget/" as Com
 
-Rectangle {
-  id: root
-
-  // Properties thuần cho layout / UI State
-  property real animationProgress: 0
-  property bool isVertical: Settings.bar.position === "left" || Settings.bar.position === "right"
-
-  border.color: theme.button.border
-  border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
-  radius: ScalerService.s(Settings.appearance.radius2)
-  color: theme.primary.background
-  anchors.centerIn: parent
-
-  implicitWidth: root.animationProgress > 0.1 ? parent.width : 0
-  implicitHeight: root.animationProgress > 0.1 ? parent.height : 0
-
-  Behavior on implicitHeight {
-    NumberAnimation {
-      duration: 500
-      easing.type: Easing.OutCubic
+BarSection {
+    id: root
+    readonly property real slot: ScalerService.s(32)
+    implicitWidth: workspaces.implicitWidth + padding * 2
+    implicitHeight: vertical ? workspaces.implicitHeight + padding * 2 : ScalerService.s(50)
+    Loader {
+        id: workspaces
+        anchors.centerIn: parent
+        sourceComponent: root.vertical ? verticalContent : horizontalContent
     }
-  }
-  Behavior on implicitWidth {
-    NumberAnimation {
-      duration: 500
-      easing.type: Easing.OutCubic
+    Component {
+        id: horizontalContent
+        Com.WorkspaceSectionHorizontal { slotSizeOverride: root.slot; animationProgress: root.animationProgress }
     }
-  }
-
-  Loader {
-    anchors.centerIn: parent
-    sourceComponent: isVertical ? verticalLayout : horizontalLayout
-  }
-
-  // Layout Ngang
-  Component {
-    id: horizontalLayout
-    Com.WorkspaceSectionHorizontal {
+    Component {
+        id: verticalContent
+        Com.WorkspaceSectionVertical { slotSizeOverride: root.slot; animationProgress: root.animationProgress }
     }
-  }
-
-  // Layout Dọc
-  Component {
-    id: verticalLayout
-    Com.WorkspaceSectionVertical {
-    }
-  }
 }

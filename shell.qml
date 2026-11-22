@@ -1,3 +1,6 @@
+// Use the installed Fcitx5 Qt input context; respect an explicit user override.
+//@ pragma DefaultEnv QT_IM_MODULE=fcitx
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls

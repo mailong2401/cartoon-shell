@@ -20,8 +20,9 @@ Slider {
         implicitHeight: ScalerService.s(6)
         width: root.availableWidth
         height: implicitHeight
-        radius: ScalerService.s(5)
+        radius: StyleService.radius(5)
         color: theme.button.background
+        RetroFrame { sunken: true }
 
         // Progress fill
         Rectangle {
@@ -34,7 +35,7 @@ Slider {
             }
             height: parent.height
             color: theme.button.text
-            radius: ScalerService.s(3)
+            radius: StyleService.radius(3)
             Behavior on color {
                 ColorAnimation {
                     duration: 200
@@ -73,9 +74,9 @@ Slider {
                 easing.type: Easing.OutCubic
             }
         }
-        radius: root.pressed ? ScalerService.s(9) : ScalerService.s(8)
+        radius: StyleService.radius(root.pressed ? 9 : 8)
         color: theme.primary.background
-        border.color: theme.button.dim_foreground
+        border.color: theme.button.border
         border.width: ScalerService.s(1)
 
         // Inner dot
@@ -83,7 +84,7 @@ Slider {
             anchors.centerIn: parent
             width: root.pressed ? ScalerService.s(10) : ScalerService.s(8)
             height: root.pressed ? ScalerService.s(10) : ScalerService.s(8)
-            radius: root.pressed ? ScalerService.s(5) : ScalerService.s(4)
+            radius: StyleService.radius(root.pressed ? 5 : 4)
             color: theme.button.text
             Behavior on width {
                 NumberAnimation {

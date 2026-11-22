@@ -1,8 +1,13 @@
 // FloatingCircles.qml
 import QtQuick
+import QtQuick.Window
+import qs.services
+import qs.commons
 
 Item {
+    visible: !StyleService.retro
   id: root
+  readonly property bool animationsEnabled: visible && Settings.effects.ambientAnimations && (Window.window?.visible ?? false)
 
   property color circleColor: theme.button.text
   property int circleCount: 5
@@ -42,7 +47,7 @@ Item {
       ParallelAnimation {
         id: moveAnimation
         loops: Animation.Infinite
-        running: true
+        running: root.animationsEnabled
 
         NumberAnimation {
           target: circle
@@ -64,7 +69,7 @@ Item {
       // Animation scale
       SequentialAnimation {
         loops: Animation.Infinite
-        running: true
+        running: root.animationsEnabled
 
         NumberAnimation {
           target: circle
@@ -86,7 +91,7 @@ Item {
       // Thay đổi hướng di chuyển định kỳ
       Timer {
         interval: circle.moveDuration
-        running: true
+        running: root.animationsEnabled
         repeat: true
 
         onTriggered: {

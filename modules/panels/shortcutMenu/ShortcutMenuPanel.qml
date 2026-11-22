@@ -79,7 +79,8 @@ PanelWindow {
         }
         color: theme.primary.background
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
         border.color: theme.button.border
         clip: true
 
@@ -93,7 +94,7 @@ PanelWindow {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: ScalerService.s(1)
-                radius: ScalerService.s(1)
+                radius: StyleService.radius(1)
                 color: theme.primary.dim_foreground
             }
 
@@ -113,7 +114,7 @@ PanelWindow {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: ScalerService.s(1)
-                radius: ScalerService.s(1)
+                radius: StyleService.radius(1)
                 color: theme.primary.dim_foreground
             }
 
@@ -132,7 +133,7 @@ PanelWindow {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: ScalerService.s(1)
-                radius: ScalerService.s(1)
+                radius: StyleService.radius(1)
                 color: theme.primary.dim_foreground
             }
 

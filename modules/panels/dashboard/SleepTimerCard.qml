@@ -31,7 +31,8 @@ Item {
     }
     color: theme.primary.background
     radius: ScalerService.s(Settings.appearance.radius1)
-    border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+    RetroFrame {}
+    border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
     border.color: theme.button.border
 
     RowLayout {

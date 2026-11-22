@@ -16,7 +16,7 @@ Rectangle {
   property bool isConnected: networkData.ssid === wifiManager.connectedWifi
 
   color: theme.primary.dim_background
-  radius: ScalerService.s(12)
+  radius: StyleService.radius(12)
   border.width: ScalerService.s(2)
   border.color: theme.button.border_select
 
@@ -36,13 +36,13 @@ Rectangle {
       height: ScalerService.s(30)
       visible: passwordBox.hasError
       color: theme.normal.red
-      radius: ScalerService.s(6)
+      radius: StyleService.radius(6)
       Text {
         anchors.centerIn: parent
         text: "❌ " + passwordBox.errorMessage
         color: theme.primary.foreground
-        font.pixelSize: ScalerService.s(12)
-        font.family: "ComicShannsMono Nerd Font"
+        font.pixelSize: FontService.pixelSize(12, FontService.family)
+        font.family: FontService.family
       }
     }
 
@@ -56,7 +56,7 @@ Rectangle {
         Layout.fillWidth: true
         height: ScalerService.s(40)
         color: theme.primary.background
-        radius: ScalerService.s(8)
+        radius: StyleService.radius(8)
         border.color: theme.button.border_select
         visible: networkData.security !== "--"
         border.width: ScalerService.s(1)
@@ -64,9 +64,9 @@ Rectangle {
         Text {
           anchors.centerIn: parent
           text: passwordBox.showPassword ? networkData.saved_password : "••••••••"
-          font.family: "ComicShannsMono Nerd Font"
+          font.family: FontService.family
           color: theme.primary.foreground
-          font.pixelSize: ScalerService.s(14)
+          font.pixelSize: FontService.pixelSize(14, FontService.family)
         }
       }
 
@@ -130,13 +130,13 @@ Rectangle {
         placeholderText: networkData.security === "Open" ? (lang?.wifi?.no_password || "Không cần mật khẩu") : (lang?.wifi?.enter_password || "Nhập mật khẩu")
         echoMode: passwordBox.showPassword ? TextInput.Normal : TextInput.Password
         enabled: networkData.security !== "Open"
-        font.family: "ComicShannsMono Nerd Font"
+        font.family: FontService.family
         font.pixelSize: ScalerService.s(14)
         horizontalAlignment: TextInput.AlignHCenter
         color: theme.primary.foreground
         background: Rectangle {
           color: theme.primary.background
-          radius: ScalerService.s(8)
+          radius: StyleService.radius(8)
           border.color: theme.button.border_select
           border.width: ScalerService.s(1)
         }

@@ -128,7 +128,7 @@ Item {
             delegate: Rectangle {
               width: forecastListView.width - ScalerService.s(20)
               height: ScalerService.s(100)
-              radius: ScalerService.s(16)
+              radius: StyleService.radius(16)
               color: Qt.alpha(theme.button.background, 0.4)
               opacity: 0.9
 

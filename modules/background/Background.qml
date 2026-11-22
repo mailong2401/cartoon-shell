@@ -96,12 +96,15 @@ Variants {
                 transitionAnimation.stop();
                 debounceTimer.stop();
                 shaderLoader.active = false;
-                currentWallpaper.source = "";
-                nextWallpaper.source = "";
+                currentImage.source = "";
+                nextImage.source = "";
             }
 
             Connections {
                 target: WallpaperService
+                function onIsInitializedChanged() {
+                    if (WallpaperService.isInitialized) root.setWallpaperInitial();
+                }
                 function onWallpaperChanged(screenName, path) {
                     if (screenName === loader.modelData.name) {
                         root.futureWallpaper = path;
@@ -160,26 +163,9 @@ Variants {
                     mipmap: true
                     cache: false
                     asynchronous: true
-                    sourceSize: root.calculateOptimalWallpaperSize(implicitWidth, implicitHeight)
+                    sourceSize: root.wallpaperDecodeSize
                     visible: root.currentWallpaperType === "image"
 
-                    property bool dimensionsCalculated: false
-
-                    onStatusChanged: {
-                        if (status === Image.Error) {
-                            console.log("Current wallpaper failed to load:", source);
-                        } else if (status === Image.Ready && !dimensionsCalculated) {
-                            dimensionsCalculated = true;
-                            const optimalSize = root.calculateOptimalWallpaperSize(implicitWidth, implicitHeight);
-                            if (optimalSize !== false) {
-                                sourceSize = optimalSize;
-                            }
-                        }
-                    }
-                    onSourceChanged: {
-                        dimensionsCalculated = false;
-                        sourceSize = undefined;
-                    }
                 }
 
                 // Video for video wallpapers
@@ -204,13 +190,7 @@ Variants {
                         }
                     }
 
-                    onPlaying: {
-                        console.log("Current video started playing:", source);
-                    }
 
-                    onStopped: {
-                        console.log("Current video stopped");
-                    }
 
                     Component.onDestruction: {
                         if (playbackState === MediaPlayer.PlayingState) {
@@ -235,24 +215,9 @@ Variants {
                     mipmap: true
                     cache: false
                     asynchronous: true
-                    sourceSize: root.calculateOptimalWallpaperSize(implicitWidth, implicitHeight)
+                    sourceSize: root.wallpaperDecodeSize
                     visible: root.nextWallpaperType === "image"
 
-                    property bool dimensionsCalculated: false
-
-                    onStatusChanged: {
-                        if (status === Image.Error) {} else if (status === Image.Ready && !dimensionsCalculated) {
-                            dimensionsCalculated = true;
-                            const optimalSize = root.calculateOptimalWallpaperSize(implicitWidth, implicitHeight);
-                            if (optimalSize !== false) {
-                                sourceSize = optimalSize;
-                            }
-                        }
-                    }
-                    onSourceChanged: {
-                        dimensionsCalculated = false;
-                        sourceSize = undefined;
-                    }
                 }
 
                 // Video for video wallpapers
@@ -270,13 +235,7 @@ Variants {
                         console.error("Next video error:", error, errorString);
                     }
 
-                    onPlaying: {
-                        console.log("Next video started playing:", source);
-                    }
 
-                    onStopped: {
-                        console.log("Next video stopped");
-                    }
 
                     Component.onDestruction: {
                         if (playbackState === MediaPlayer.PlayingState) {
@@ -297,7 +256,7 @@ Variants {
             Loader {
                 id: shaderLoader
                 anchors.fill: parent
-                active: true
+                active: root.transitioning
                 sourceComponent: ShaderEffect {
                     anchors.fill: parent
 
@@ -308,6 +267,8 @@ Variants {
                     property real aspectRatio: root.width / root.height
                     property real stripeCount: root.stripesCount
                     property real angle: root.stripesAngle
+                    property real centerX: root.discCenterX
+                    property real centerY: root.discCenterY
 
                     // Fill mode properties
                     property real fillMode: root.fillMode
@@ -365,7 +326,6 @@ Variants {
                     root.nextSource = "";
                     if (root.nextWallpaperType === "image") {
                         nextImage.source = "";
-                        nextImage.sourceSize = undefined;
                     } else {
                         nextVideo.source = "";
                         if (nextVideo.playbackState === MediaPlayer.PlayingState) {
@@ -379,7 +339,6 @@ Variants {
             function setWallpaperInitial() {
                 // On startup, defer assigning wallpaper until the service cache is ready, retries every tick
                 if (!WallpaperService || !WallpaperService.isInitialized) {
-                    Qt.callLater(setWallpaperInitial);
                     return;
                 }
 
@@ -394,7 +353,6 @@ Variants {
                 root.nextSource = "";
                 if (root.nextWallpaperType === "image") {
                     nextImage.source = "";
-                    nextImage.sourceSize = undefined;
                 } else {
                     nextVideo.source = "";
                     if (nextVideo.playbackState === MediaPlayer.PlayingState) {
@@ -422,27 +380,10 @@ Variants {
                 }
             }
 
-            function calculateOptimalWallpaperSize(wpWidth, wpHeight) {
-                const compositorScale = CompositorService.getDisplayScale(loader.modelData.name);
-                const screenWidth = loader.modelData.width * compositorScale;
-                const screenHeight = loader.modelData.height * compositorScale;
-
-                if (wpWidth <= screenWidth || wpHeight <= screenHeight || wpWidth <= 0 || wpHeight <= 0) {
-                    return;
-                }
-
-                const imageAspectRatio = wpWidth / wpHeight;
-                var dim = Qt.size(0, 0);
-                if (screenWidth >= screenHeight) {
-                    const w = Math.min(screenWidth, wpWidth);
-                    dim = Qt.size(w, w / imageAspectRatio);
-                } else {
-                    const h = Math.min(screenHeight, wpHeight);
-                    dim = Qt.size(h * imageAspectRatio, h);
-                }
-
-                return dim;
-            }
+            // Decode once at the output's physical size, without a sourceSize/implicitWidth loop.
+            readonly property size wallpaperDecodeSize: Qt.size(
+                Math.max(1, Math.ceil(loader.modelData.width * CompositorService.getDisplayScale(loader.modelData.name))),
+                Math.max(1, Math.ceil(loader.modelData.height * CompositorService.getDisplayScale(loader.modelData.name))))
 
             function setWallpaperWithTransition(source) {
                 if (!source || source === root.currentSource) {

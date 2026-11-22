@@ -74,6 +74,9 @@ PanelWindow {
 
         property bool isExpanded: false
         property bool hasLongContent: false
+        readonly property var notificationActions: model.notificationObject?.actions || []
+        readonly property int notificationUrgency: model.urgency
+        property bool expired: false
 
         Behavior on height {
           NumberAnimation {
@@ -94,7 +97,7 @@ PanelWindow {
         Timer {
           id: autoDismiss
           interval: model.timeout > 0 ? model.timeout * 1000 : 10000
-          onTriggered: removeNotification()
+          onTriggered: removeNotification(true)
         }
 
         Column {
@@ -112,7 +115,7 @@ PanelWindow {
             Rectangle {
               width: ScalerService.s(24)
               height: ScalerService.s(24)
-              radius: ScalerService.s(12)
+              radius: StyleService.radius(12)
               color: {
                 switch (model.urgency) {
                   case NotificationUrgency.Critical:
@@ -156,7 +159,7 @@ PanelWindow {
 
               Rectangle {
                 anchors.fill: parent
-                radius: ScalerService.s(12)
+                radius: StyleService.radius(12)
                 color: parent.containsMouse ? theme.button.background_select : "transparent"
 
                 Text {
@@ -180,7 +183,7 @@ PanelWindow {
 
               Rectangle {
                 anchors.fill: parent
-                radius: ScalerService.s(12)
+                radius: StyleService.radius(12)
                 color: parent.containsMouse ? theme.normal.red : "transparent"
 
                 Text {
@@ -237,17 +240,19 @@ PanelWindow {
           Flow {
             width: parent.width
             spacing: ScalerService.s(5)
-            visible: model.actions && model.actions.length > 0
+            visible: notificationDelegate.notificationActions.length > 0
 
             Repeater {
-              model: model.actions || []
+              model: notificationDelegate.notificationActions
 
               Rectangle {
+                id: actionButton
+                required property var modelData
                 height: ScalerService.s(26)
                 width: Math.min(actionText.width + ScalerService.s(16), ScalerService.s(120))
-                radius: ScalerService.s(5)
+                radius: StyleService.radius(5)
                 color: {
-                  switch (parent.parent.parent.model.urgency) {
+                  switch (notificationDelegate.notificationUrgency) {
                     case NotificationUrgency.Critical:
                     return theme.normal.red;
                     case NotificationUrgency.Normal:
@@ -262,7 +267,7 @@ PanelWindow {
                 Text {
                   id: actionText
                   anchors.centerIn: parent
-                  text: modelData.text || modelData.identifier
+                  text: actionButton.modelData.text || actionButton.modelData.identifier
                   color: theme.primary.foreground
                   font.pixelSize: ScalerService.s(10)
                   font.bold: true
@@ -273,7 +278,7 @@ PanelWindow {
                   anchors.fill: parent
                   cursorShape: Qt.PointingHandCursor
                   onClicked: {
-                    modelData.invoke();
+                    actionButton.modelData.invoke();
                     removeNotification();
                   }
                 }
@@ -282,7 +287,8 @@ PanelWindow {
           }
         }
 
-        function removeNotification() {
+        function removeNotification(timedOut = false) {
+          expired = timedOut;
           notificationDelegate.opacity = 0;
           notificationTimer.start();
         }
@@ -290,11 +296,19 @@ PanelWindow {
         Timer {
           id: notificationTimer
           interval: 200
-          onTriggered: notificationModel.remove(index)
+          onTriggered: {
+            const notification = model.notificationObject;
+            const timedOut = notificationDelegate.expired;
+            notificationModel.remove(index);
+            if (notification) {
+              if (timedOut) notification.expire();
+              else notification.dismiss();
+            }
+          }
         }
 
         Component.onCompleted: {
-          autoDismiss.restart();
+          if (model.timeout !== 0) autoDismiss.restart();
         }
       }
     }
@@ -314,13 +328,15 @@ PanelWindow {
           body: notification.body,
           urgency: notification.urgency,
           timeout: notification.expireTimeout,
-          actions: notification.actions
+          notificationObject: notification
       });
 
       // Giữ tối đa 4 notification
       if (notificationModel.count > maxNotifications) {
         // Xóa notification cũ nhất
+        const previous = notificationModel.get(maxNotifications).notificationObject;
         notificationModel.remove(maxNotifications);
+        if (previous) previous.expire();
       }
 
       // Giữ thông báo

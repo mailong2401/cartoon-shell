@@ -108,7 +108,8 @@ PanelWindow {
     color: theme.primary.background
     border.color: theme.button.border
     radius: ScalerService.s(Settings.appearance.radius1)
-    border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+    RetroFrame {}
+    border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
     
     // Grid System Tray - Windows 11 Style
     GridLayout {
@@ -128,20 +129,19 @@ PanelWindow {
           Layout.preferredWidth: trayItemSize
           Layout.preferredHeight: trayItemSize
           color: "transparent"
-          radius: ScalerService.s(8)
+          radius: StyleService.radius(8)
           transformOrigin: Item.Center
 
           visible: modelData.icon !== ""
           property var trayItem: modelData
 
-          Image {
+          ThemedIcon {
             id: trayIcon
             anchors.centerIn: parent
             width: ScalerService.s(24)
             height: ScalerService.s(24)
-            source: trayItemContainer.trayItem?.icon || ""
+            iconSource: trayItemContainer.trayItem?.icon || ""
             fillMode: Image.PreserveAspectFit
-            smooth: true
           }
 
           MouseArea {
@@ -194,8 +194,4 @@ PanelWindow {
     }
   }
 
-  Component.onCompleted: {
-    console.log("PanelWindow tray items:", TrayService.items.count)
-    console.log("Valid tray items:", TrayService.validTrayCount)
-  }
 }

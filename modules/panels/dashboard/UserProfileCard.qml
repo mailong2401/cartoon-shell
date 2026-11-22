@@ -36,7 +36,8 @@ Item {
         implicitHeight: root.animationProgress > 0.05 ? parent.height : 0
         color: theme.primary.background
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
         border.color: theme.button.border
 
         Behavior on implicitHeight {
@@ -78,7 +79,7 @@ Item {
 
                 width: ScalerService.s(120)
                 height: ScalerService.s(120)
-                radius: ScalerService.s(60)
+                radius: StyleService.radius(60)
 
                 color: "#2a2a2a"
 

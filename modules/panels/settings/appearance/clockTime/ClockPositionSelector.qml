@@ -24,7 +24,7 @@ Item {
         text: lang.appearance?.clock_position_label || "Vị trí đồng hồ:"
         color: theme.primary.foreground
         font {
-          family: "ComicShannsMono Nerd Font"
+          family: FontService.family
           pixelSize: ScalerService.s(18)
           bold: true
         }
@@ -206,7 +206,7 @@ Item {
         }
         color: theme.primary.foreground
         font {
-          family: "ComicShannsMono Nerd Font"
+          family: FontService.family
           pixelSize: ScalerService.s(18)
         }
       }

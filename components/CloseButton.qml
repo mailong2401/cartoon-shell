@@ -8,8 +8,9 @@ Rectangle {
     anchors.verticalCenter: parent.verticalCenter
     implicitWidth: ScalerService.s(32)
     implicitHeight: ScalerService.s(32)
-    radius: ScalerService.s(116)
+    radius: StyleService.radius(116)
     color: closeArea.containsMouse ? theme.normal.red : theme.button.background
+    RetroFrame { sunken: closeArea.containsPress }
 
     Behavior on opacity {
         NumberAnimation {

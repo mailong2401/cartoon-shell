@@ -10,16 +10,11 @@ ColumnLayout {
     spacing: ScalerService.s(0)
 
     property real animationProgress: 1.0
+    property real slotSizeOverride: 0
+    readonly property bool pacmanStyle: Settings.bar.styleWorkspace !== "number"
+        && (Settings.bar.iconWorkspace === "pacman" || Settings.bar.iconWorkspace === "pac_man")
     property bool isVertical: Settings.bar.position === "left" || Settings.bar.position === "right"
 
-    readonly property var sizeIcon: ({
-            "style1": "normal",
-            "style2": "small"
-        })
-    readonly property var sizeIconEmpty: ({
-            "style1": "small",
-            "style2": "xs"
-        })
     readonly property var sizeNumber: ({
             "style1": "small",
             "style2": "xs"
@@ -33,6 +28,9 @@ ColumnLayout {
             "style1": "normal",
             "style2": "small"
         })
+    // Style and icon name are saved separately; keep transitional values valid.
+    readonly property string imageSet: ["pacman", "luffy", "zoro", "nami", "usopp", "sanji", "chopper", "goku", "karin"].includes(Settings.bar.iconWorkspace)
+        ? Settings.bar.iconWorkspace : "pacman"
     readonly property var nameIcon: ({
             "pac_man": {
                 "active": "󰮯",
@@ -227,11 +225,22 @@ ColumnLayout {
                 10: "၁၀"
             }
         })
+    PacmanWorkspaces {
+        visible: root.pacmanStyle
+        vertical: true
+        workspaces: CompositorService.uiWorkspaces
+        slotSize: root.slotSizeOverride > 0 ? root.slotSizeOverride : ScalerService.s(root.sizeRe[Settings.bar.style] || 32)
+        animationProgress: root.animationProgress
+        onWorkspaceRequested: workspaceId => CompositorService.switchToWorkspaceById(workspaceId)
+        onWheel: event => CompositorService.handleScroll(event.angleDelta.y, event.angleDelta.x, root.isVertical)
+    }
+
     Repeater {
-        model: CompositorService.uiWorkspaces
+        model: root.pacmanStyle ? 0 : CompositorService.uiWorkspaces.length
         Loader {
             Layout.alignment: Qt.AlignHCenter
-            required property var modelData
+            required property int index
+            readonly property var modelData: CompositorService.uiWorkspaces[index]
 
             sourceComponent: Settings.bar.styleWorkspace === "icon" ? textIcon : Settings.bar.styleWorkspace === "image" ? imageIcon : numberText
         }
@@ -239,51 +248,45 @@ ColumnLayout {
     Component {
         id: imageIcon
 
-        ButtonIconImage {
-            size: sizeImage[Settings.bar.style ?? "normal"]
-            opacity: root.animationProgress > 0.2 ? 1 : 0
-            path: modelData.isActive || modelData.exists ? `workspace/${Settings.bar.iconWorkspace}/${modelData.isActive ? "active" : "exists"}.png` : "workspace/empty.png"
-
+        WorkspaceIconButton {
+            workspaceId: String(modelData.id)
+            isActiveWorkspace: modelData.isActive
+            iconSize: root.slotSizeOverride > 0 ? root.slotSizeOverride : ScalerService.s(root.sizeImage[Settings.bar.style] === "small" ? 26 : 32)
+            animationProgress: root.animationProgress
+            imagePath: modelData.isActive || modelData.exists ? `workspace/${root.imageSet}/${modelData.isActive ? "active" : "exists"}.png` : "workspace/empty.png"
             onClicked: CompositorService.switchToWorkspaceById(modelData.id)
-
-            onWheel: event => {
-                CompositorService.handleScroll(event.angleDelta.y, event.angleDelta.x, root.isVertical);
-            }
+            onWheel: event => CompositorService.handleScroll(event.angleDelta.y, event.angleDelta.x, root.isVertical)
         }
     }
     Component {
         id: textIcon
 
-        ButtonIconText {
-            size: modelData.isActive || modelData.exists ? sizeIcon[Settings.bar.style ?? "normal"] : sizeIconEmpty[Settings.bar.style ?? "normal"]
+        WorkspaceIconButton {
+            workspaceId: String(modelData.id)
+            isActiveWorkspace: modelData.isActive
+            iconSize: root.slotSizeOverride > 0 ? root.slotSizeOverride : ScalerService.s(root.sizeRe[Settings.bar.style] || 32)
+            glyphSize: modelData.isActive || modelData.exists ? iconSize : ScalerService.s(iconSize >= ScalerService.s(32) ? 22 : 16)
+            animationProgress: root.animationProgress
             textColor: modelData.isActive ? theme.normal.yellow : (modelData.exists ? theme.normal.blue : theme.primary.dim_foreground)
-            name: modelData.isActive ? nameIcon[Settings.bar.iconWorkspace]["active"] : (modelData.exists ? nameIcon[Settings.bar.iconWorkspace]["exists"] : nameIcon[Settings.bar.iconWorkspace]["empty"])
-            fontFamily: "Symbols Nerd Font"
-            implicitWidth: sizeRe[Settings.bar.style ?? 28]
-            implicitHeight: sizeRe[Settings.bar.style ?? 28]
+            glyph: (root.nameIcon[Settings.bar.iconWorkspace] || root.nameIcon.pac_man)[modelData.isActive ? "active" : modelData.exists ? "exists" : "empty"]
             onClicked: CompositorService.switchToWorkspaceById(modelData.id)
-
-            onWheel: event => {
-                CompositorService.handleScroll(event.angleDelta.y, event.angleDelta.x, root.isVertical);
-            }
+            onWheel: event => CompositorService.handleScroll(event.angleDelta.y, event.angleDelta.x, root.isVertical)
         }
     }
     Component {
         id: numberText
-        ButtonText {
-            size: sizeNumber[Settings.bar.style ?? "normal"]
-            textColor: modelData.isActive ? theme.button.text : (modelData.exists ? theme.primary.foreground : theme.primary.dim_foreground)
-            isBold: modelData.isActive || modelData.exists ? true : false
-            implicitWidth: sizeRe[Settings.bar.style ?? 28]
-            implicitHeight: sizeRe[Settings.bar.style ?? 28]
-            name: textNumber[Settings.bar.iconWorkspace]?.[modelData.id] ?? modelData.id.toString()
-            border.width: 0
-            color: "transparent"
-            onClicked: CompositorService.switchToWorkspaceById(modelData.id)
 
-            onWheel: event => {
-                CompositorService.handleScroll(event.angleDelta.y, event.angleDelta.x, root.isVertical);
-            }
+        WorkspaceIconButton {
+            workspaceId: String(modelData.id)
+            isActiveWorkspace: modelData.isActive
+            iconSize: root.slotSizeOverride > 0 ? root.slotSizeOverride : ScalerService.s(root.sizeRe[Settings.bar.style] || 32)
+            glyphSize: ScalerService.s(root.sizeNumber[Settings.bar.style] === "xs" ? 16 : 22)
+            animationProgress: root.animationProgress
+            textColor: modelData.isActive ? theme.button.text : (modelData.exists ? theme.primary.foreground : theme.primary.dim_foreground)
+            bold: modelData.isActive || modelData.exists
+            label: root.textNumber[Settings.bar.iconWorkspace]?.[modelData.id] ?? String(modelData.id)
+            onClicked: CompositorService.switchToWorkspaceById(modelData.id)
+            onWheel: event => CompositorService.handleScroll(event.angleDelta.y, event.angleDelta.x, root.isVertical)
         }
     }
 }

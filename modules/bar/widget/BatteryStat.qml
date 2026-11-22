@@ -7,7 +7,7 @@ import Quickshell.Services.UPower
 
 RowLayout {
     id: root
-    property int style: Settings.bar.battery.style
+    property int style: Settings.bar.battery?.style ?? 1
     property int percent: Math.round(UPower.displayDevice.percentage * 100)
     property bool batteryCharging: false
     function getBatteryIcon() {

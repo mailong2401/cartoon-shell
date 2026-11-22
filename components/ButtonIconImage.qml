@@ -41,16 +41,14 @@ Item {
     }
   }
 
-  Image {
+  ThemedIcon {
     id: iconImage
     property bool hovered: false
 
     anchors.fill: parent
 
-    source: Directories.assetsPath + "/" + root.path
+    iconSource: root.path ? Directories.assetsPath + "/" + root.path.replace(/^\/+/, "") : ""
     fillMode: Image.PreserveAspectFit
-    smooth: true
-    mipmap: true
 
     scale: hovered ? 1.2 : 1.0
 

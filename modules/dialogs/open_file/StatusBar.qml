@@ -14,7 +14,7 @@ Rectangle {
   signal fileOpened(url fileUrl)
   property var selectedFile: ""
 
-  radius: ScalerService.s(16)
+  radius: StyleService.radius(16)
   border.width: ScalerService.s(1)
   border.color: theme.primary.foreground
 
@@ -34,7 +34,7 @@ Rectangle {
       Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: ScalerService.s(35)
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
         color: theme.primary.dim_background
         border.color: theme.button.border
         border.width: ScalerService.s(2)
@@ -51,7 +51,7 @@ Rectangle {
             palette.text: theme.primary.foreground       // màu chữ chính
             palette.placeholderText: theme.primary.dim_foreground  // sửa thành dim_foreground
             font.pixelSize: ScalerService.s(14)
-            font.family: "ComicShannsMono Nerd Font"
+            font.family: FontService.family
             background: Rectangle {
               color: "transparent"
             }
@@ -78,7 +78,7 @@ Rectangle {
       ButtonText{
         Layout.preferredWidth: ScalerService.s(100)
         Layout.preferredHeight: ScalerService.s(35)
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
         border.width: ScalerService.s(2)
         name: "Open"
         size: "small"
@@ -100,7 +100,7 @@ Rectangle {
       Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: ScalerService.s(35)
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
         color: theme.primary.dim_background
         border.color: theme.button.border
         border.width: ScalerService.s(2)
@@ -116,7 +116,7 @@ Rectangle {
             palette.text: theme.primary.foreground       // màu chữ chính
             palette.placeholderText: theme.primary.dim_foreground  // sửa thành dim_foreground
             font.pixelSize: ScalerService.s(14)
-            font.family: "ComicShannsMono Nerd Font"
+            font.family: FontService.family
             background: Rectangle {
               color: "transparent"
             }
@@ -143,7 +143,7 @@ Rectangle {
       ButtonText{
         Layout.preferredWidth: ScalerService.s(100)
         Layout.preferredHeight: ScalerService.s(35)
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
         border.width: ScalerService.s(2)
         name: "Cancel"
         size: "small"

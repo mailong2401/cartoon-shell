@@ -16,7 +16,7 @@ Rectangle {
 
     width: ScalerService.s(100)
     height: ScalerService.s(80)
-    radius: ScalerService.s(12)
+    radius: StyleService.radius(12)
 
     color: type === "light" ? "#f5eee6" : "#24273a"
     border.color: isSelected ? theme.button.text : theme.button.border
@@ -31,14 +31,14 @@ Rectangle {
         Rectangle {
             width: ScalerService.s(60)
             height: ScalerService.s(24)
-            radius: ScalerService.s(8)
+            radius: StyleService.radius(8)
             color: type === "light" ? "#2b2530" : "#cad3f5"
         }
 
         Rectangle {
             width: ScalerService.s(60)
             height: ScalerService.s(10)
-            radius: ScalerService.s(3)
+            radius: StyleService.radius(3)
             color: type === "light" ? "#b0a89e" : "#494d64"
         }
     }
@@ -56,7 +56,7 @@ Rectangle {
         color: type === "light" ? "#2b2530" : "#cad3f5"
         opacity: isEnabled ? 1 : 0.6
         font {
-            family: "ComicShannsMono Nerd Font"
+            family: FontService.family
             pixelSize: ScalerService.s(12)
             bold: true
         }
@@ -69,13 +69,13 @@ Rectangle {
         visible: isSelected && isEnabled
         width: ScalerService.s(20)
         height: ScalerService.s(20)
-        radius: ScalerService.s(10)
+        radius: StyleService.radius(10)
         color: theme.button.text
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.margins: ScalerService.s(5)
 
-        IconText {
+        SettingsIcon {
             name: "check"
             size: "xs"
             anchors.centerIn: parent

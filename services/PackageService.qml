@@ -113,9 +113,7 @@ Item {
       onTextChanged: {
         try {
           root.dataModel = JSON.parse(text)
-          console.log("Loaded packages")
         } catch (e) {
-          console.log("JSON parse error:", e)
         }
       }
     }
@@ -137,7 +135,6 @@ Item {
         try {
           root.totalPackage = parseInt(text.trim())
         } catch (e) {
-          console.log("parse error:", e)
         }
       }
     }

@@ -1,9 +1,13 @@
 // StarField.qml
 import QtQuick
+import QtQuick.Window
 import qs.services
+import qs.commons
 
 Item {
+    visible: !StyleService.retro
   id: root
+  readonly property bool animationsEnabled: visible && Settings.effects.ambientAnimations && (Window.window?.visible ?? false)
 
   property int starCount: 50
   property real starMinSize: ScalerService.s(2)
@@ -44,12 +48,12 @@ Item {
         height: width
         radius: width / 2
         color: root.starColor
-        opacity: 0
+        opacity: root.animationsEnabled ? 0 : starOpacity * 0.65
 
         SequentialAnimation on opacity {
           id: starAnimation
           loops: Animation.Infinite
-          running: true
+          running: root.animationsEnabled
 
           PauseAnimation {
             duration: Math.random() * 2000
@@ -137,7 +141,7 @@ Item {
         SequentialAnimation {
           id: shootingStarAnimation
           loops: Animation.Infinite
-          running: true
+          running: root.animationsEnabled
 
           // Delay ngẫu nhiên trước khi bay
           PauseAnimation {

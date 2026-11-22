@@ -30,7 +30,6 @@ Item {
     repeat: false
     onTriggered: {
       if (!wallpaperReady) {
-        console.log("Wallpaper load timeout, showing UI anyway")
         wallpaperReady = true
       }
     }
@@ -124,7 +123,6 @@ Item {
     // Safe to release — compositor has had time to prepare the desktop frame
     ScriptAction {
       script: {
-        console.log("Exit animation done — releasing WlSessionLock")
         root.context.releaseLock()
       }
     }
@@ -233,7 +231,6 @@ Item {
     target: root.context
 
     function onUnlocked() {
-      console.log("LockContext.onUnlocked — starting exit animation")
       if (!root.isExiting) {
         root.isExiting = true
         exitAnimation.start()
@@ -288,11 +285,9 @@ Item {
 
     onStatusChanged: {
       if (status === Image.Ready) {
-        console.log("Image wallpaper loaded")
         wallpaperReady = true
         fallbackTimer.stop()
       } else if (status === Image.Error) {
-        console.log("Failed to load image wallpaper, using fallback")
         wallpaperReady = true
         fallbackTimer.stop()
       }
@@ -314,7 +309,6 @@ Item {
 
     onPlaybackStateChanged: {
       if (isVideo && playbackState === MediaPlayer.PlayingState) {
-        console.log("Video wallpaper playing")
         wallpaperReady = true
         fallbackTimer.stop()
       }

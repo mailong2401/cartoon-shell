@@ -27,7 +27,7 @@ PanelWindow {
             active: root.visibleCalendarWidget
             onLoaded: {
                 item.visible = Qt.binding(function () {
-                    root.visibleCalendarWidget;
+                    return root.visibleCalendarWidget;
                 });
             }
         }
@@ -39,7 +39,7 @@ PanelWindow {
             active: root.visibleClockWidget
             onLoaded: {
                 item.visible = Qt.binding(function () {
-                    root.visibleClockWidget;
+                    return root.visibleClockWidget;
                 });
             }
         }
@@ -51,7 +51,7 @@ PanelWindow {
             active: root.visibleMusicWidget
             onLoaded: {
                 item.visible = Qt.binding(function () {
-                    root.visibleMusicWidget;
+                    return root.visibleMusicWidget;
                 });
             }
         }

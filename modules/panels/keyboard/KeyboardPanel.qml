@@ -102,7 +102,8 @@ PanelWindow {
         color: theme.primary.background
         border.color: dragTimer.dragEnabled ? theme.normal.blue : theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
         clip: true
 
         // KHU VỰC BẮT SỰ KIỆN GIỮ CHUỘT 1 GIÂY
@@ -388,9 +389,9 @@ PanelWindow {
             }
         }
 
-        radius: ScalerService.s(8)
+        radius: StyleService.radius(8)
         border.color: btnArea.pressed ? theme.button.border_select : theme.button.border
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(1) : 0
 
         CustomText {
             anchors.centerIn: parent

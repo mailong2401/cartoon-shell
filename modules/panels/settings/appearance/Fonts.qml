@@ -25,11 +25,13 @@ Item {
 
         stdout: StdioCollector {
             onStreamFinished: {
-                var fonts = this.text.trim().split('\n');
+                var fonts = FontService.bundledFamilies.concat(this.text.trim().split('\n'));
                 fontListModel.clear();
+                var seen = [];
 
                 for (var i = 0; i < fonts.length; i++) {
-                    if (fonts[i].trim() !== "") {
+                    if (fonts[i].trim() !== "" && seen.indexOf(fonts[i].trim()) === -1) {
+                        seen.push(fonts[i].trim());
                         fontListModel.append({
                             "name": fonts[i].trim()
                         });
@@ -48,14 +50,12 @@ Item {
                     fontCombo.currentIndex = 0;
                 }
 
-                console.log("Loaded " + fontListModel.count + " fonts");
             }
         }
     }
 
     function findCurrentFontIndex() {
         var currentFont = Settings.appearance.font || "Iosevka";
-        console.log("Current font:" + currentFont);
 
         for (var i = 0; i < fontListModel.count; i++) {
             if (fontListModel.get(i).name === currentFont) {
@@ -66,7 +66,7 @@ Item {
     }
 
     function addFallbackFonts() {
-        var fallbackFonts = ["Iosevka", "JetBrains Mono", "Noto Sans", "DejaVu Sans"];
+        var fallbackFonts = FontService.bundledFamilies.concat(["Iosevka", "JetBrains Mono", "Noto Sans", "DejaVu Sans"]);
 
         for (var i = 0; i < fallbackFonts.length; i++) {
             fontListModel.append({
@@ -103,12 +103,51 @@ Item {
             opacity: 0.2
         }
 
+        CustomRectangle {
+            Layout.fillWidth: true
+            implicitHeight: pixelFonts.implicitHeight + ScalerService.s(32)
+            color: theme.primary.dim_background
+            radius: StyleService.radius(8)
+
+            ColumnLayout {
+                id: pixelFonts
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: ScalerService.s(16)
+                spacing: ScalerService.s(10)
+                CustomText {
+                    Layout.fillWidth: true
+                    name: "VT323 — Tiếng Việt rõ nét: Cài đặt, Âm lượng, Kết nối"
+                    fontFamily: FontService.terminalFamily
+                    size: "normal"
+                    wrapMode: Text.WordWrap
+                }
+                CustomText {
+                    Layout.fillWidth: true
+                    name: "Pixelify Sans — Retro Desktop 0123456789"
+                    fontFamily: FontService.displayFamily
+                    size: "normal"
+                    wrapMode: Text.WordWrap
+                }
+                CustomText {
+                    Layout.fillWidth: true
+                    name: Settings.general.lang === "vi"
+                        ? "Đã kèm sẵn hai font pixel. Dùng VT323 để hiển thị đầy đủ dấu tiếng Việt."
+                        : "Two pixel fonts are bundled. Use VT323 for full Vietnamese accents."
+                    size: "small"
+                    wrapMode: Text.WordWrap
+                    textColor: theme.primary.dim_foreground
+                }
+            }
+        }
+
         // Loading indicator
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: ScalerService.s(100)
             color: Qt.alpha(theme.primary.background, 0.5)
-            radius: ScalerService.s(8)
+            radius: StyleService.radius(8)
             visible: isLoading
 
             ColumnLayout {
@@ -127,10 +166,12 @@ Item {
         // Simple ComboBox for fonts
         Rectangle {
             Layout.fillWidth: true
+            implicitHeight: fontSettings.implicitHeight
             color: "transparent"
             visible: !isLoading
 
             ColumnLayout {
+                id: fontSettings
                 width: parent.width
                 spacing: ScalerService.s(10)
 
@@ -148,14 +189,14 @@ Item {
                         Layout.fillWidth: true
                         model: fontListModel
                         textRole: "name"
+                        font.family: FontService.family
                         currentIndex: highlightedIndex
 
-                        onCurrentIndexChanged: {
+                        onActivated: {
                             if (currentIndex >= 0 && currentIndex < fontListModel.count) {
                                 root.highlightedIndex = currentIndex;
                                 var selectedFont = fontListModel.get(currentIndex).name;
                                 Settings.appearance.font = selectedFont;
-                                console.log("Selected font:", Settings.appearance.font);
                             }
                         }
 
@@ -163,12 +204,13 @@ Item {
                             color: theme.button.background
                             border.color: theme.button.border
                             border.width: 1
-                            radius: 4
+                            radius: StyleService.radius(4)
+                            RetroFrame { sunken: true }
                         }
 
                         delegate: ItemDelegate {
                             width: parent.width
-                            highlighted: parent.highlightedIndex === index
+                            highlighted: fontCombo.highlightedIndex === index
 
                             contentItem: CustomText {
                                 name: model.name
@@ -179,14 +221,14 @@ Item {
                             }
 
                             background: Rectangle {
-                                color: highlighted ? Qt.alpha(theme.accent, 0.3) : "transparent"
+                                color: highlighted ? theme.button.background_select : "transparent"
                             }
                         }
                     }
 
-                    Button {
-                        text: "↻"
-                        font.pixelSize: ScalerService.s(16)
+                    SettingsIconButton {
+                        name: "refresh"
+                        text: LanguageService.translations.settings?.navigation?.refresh_fonts || "Refresh fonts"
                         onClicked: {
                             refreshFontList();
                         }

@@ -48,7 +48,7 @@ ColumnLayout {
     // Grid hiển thị các icon
     GridLayout {
         Layout.fillWidth: true
-        columns: Math.min(8, Math.floor(root.width / ScalerService.s(50)))
+        columns: Math.max(1, Math.min(8, Math.floor(root.width / ScalerService.s(50))))
         rowSpacing: ScalerService.s(8)
         columnSpacing: ScalerService.s(8)
 
@@ -210,7 +210,7 @@ ColumnLayout {
                         }
                     }
                     anchors.margins: ScalerService.s(2)
-                    radius: ScalerService.s(12)
+                    radius: StyleService.radius(12)
                     color: Settings.bar.iconWorkspace === modelData.name ? Qt.alpha(theme.button.text, 0.6) : (mouseArea.containsMouse ? Qt.alpha(theme.button.background_select, 0.6) : Qt.alpha(theme.button.background, 0.6))
                     border.color: Settings.bar.iconWorkspace === modelData.name ? Qt.alpha(theme.button.text, 0.6) : (mouseArea.containsPress ? Qt.alpha(theme.button.border_select, 0.6) : Qt.alpha(theme.button.border, 0.6))
                     border.width: Settings.appearance.enableBorder ? ScalerService.s(2) : 0
@@ -230,21 +230,36 @@ ColumnLayout {
                     // Icon image
                     IconImage {
                         id: iconImage
-                        visible: modelData.style === "image"
+                        visible: modelData.style === "image" && modelData.name !== "pacman"
                         anchors.centerIn: parent
-                        path: `workspace/${modelData.name}/active.png`
+                        path: modelData.style === "image" ? `workspace/${modelData.name}/active.png` : ""
                         opacity: container.currentOpacity
                     }
                     IconText {
-                        visible: modelData.style === "icon"
-                        name: nameIcon[modelData.name]
+                        visible: modelData.style === "icon" && modelData.name !== "pac_man"
+                        name: nameIcon[modelData.name] || ""
                         fontFamily: "Symbols Nerd Font"
                         textColor: theme.button.text
                         anchors.centerIn: parent
                         opacity: container.currentOpacity
                     }
+                    PacmanSprite {
+                        id: pacmanPreview
+                        visible: modelData.name === "pacman" || modelData.name === "pac_man"
+                        anchors.centerIn: parent
+                        width: ScalerService.s(32)
+                        height: width
+                        opacity: container.currentOpacity
+                        SequentialAnimation {
+                            running: pacmanPreview.visible && mouseArea.containsMouse
+                            loops: Animation.Infinite
+                            NumberAnimation { target: pacmanPreview; property: "mouth"; from: 0.08; to: 0.78; duration: 110 }
+                            NumberAnimation { target: pacmanPreview; property: "mouth"; from: 0.78; to: 0.08; duration: 110 }
+                            onRunningChanged: if (!running) pacmanPreview.mouth = 0.32
+                        }
+                    }
                     CustomText {
-                        name: numberIcon[modelData.name]
+                        name: numberIcon[modelData.name] || ""
                         visible: modelData.style === "number"
                         textColor: theme.button.text
                         anchors.centerIn: parent

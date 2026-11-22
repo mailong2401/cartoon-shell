@@ -3,6 +3,7 @@ import QtQuick.Controls.Fusion
 import QtQuick.Layouts
 import qs.services
 import qs.commons
+import qs.components
 
 Rectangle {
   id: root
@@ -11,7 +12,8 @@ Rectangle {
 
   color: theme.primary.background
   radius: ScalerService.s(Settings.appearance.radius1)
-  border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+  RetroFrame {}
+  border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
   border.color: theme.button.border
   Behavior on opacity {
     NumberAnimation {
@@ -19,14 +21,13 @@ Rectangle {
     }
   }
 
-  Image {
+  ThemedIcon {
     id: iconImage
-    source: root.icon
+    iconSource: root.icon
     anchors.centerIn: parent
     width: ScalerService.s(50)
     height: ScalerService.s(50)
     fillMode: Image.PreserveAspectFit
-    smooth: true
     visible: status === Image.Ready
 
     // Debug placeholder
@@ -34,8 +35,8 @@ Rectangle {
       anchors.centerIn: parent
       text: "?"
       color: theme.primary.dim_foreground
-      font.pixelSize: ScalerService.s(24)
-      font.family: "ComicShannsMono Nerd Font"
+      font.pixelSize: FontService.pixelSize(24, FontService.family)
+      font.family: FontService.family
       visible: parent.status !== Image.Ready
     }
   }

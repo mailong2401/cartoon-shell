@@ -22,14 +22,12 @@ CustomRectangle {
         Item {
             Layout.preferredHeight: ScalerService.s(28)
             Layout.preferredWidth: ScalerService.s(28)
-            Image {
-                source: root.icon
+            ThemedIcon {
+                iconSource: root.icon
                 anchors.fill: parent
                 anchors.margins: ScalerService.s(2)
 
                 fillMode: Image.PreserveAspectFit
-                smooth: true
-                mipmap: true
             }
         }
         CustomText {

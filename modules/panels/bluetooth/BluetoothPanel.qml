@@ -95,7 +95,8 @@ PanelWindow {
         color: theme.primary.background
         border.color: theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
         Behavior on implicitHeight {
             NumberAnimation {
                 id: heightAnim
@@ -137,7 +138,7 @@ PanelWindow {
             Rectangle {
                 Layout.fillWidth: true
                 height: pairErrorMessage ? ScalerService.s(40) : 0
-                radius: ScalerService.s(8)
+                radius: StyleService.radius(8)
                 color: theme.normal.red
                 visible: pairErrorMessage !== ""
                 clip: true

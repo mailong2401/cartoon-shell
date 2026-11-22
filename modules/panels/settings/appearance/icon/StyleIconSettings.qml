@@ -21,7 +21,7 @@ RowLayout {
         Layout.preferredHeight: ScalerService.s(40)
         Layout.preferredWidth: ScalerService.s(40)
         anchors.margins: ScalerService.s(2)
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
         color: Settings.appearance.styleIcons === "image" ? Qt.alpha(theme.button.text, 0.6) : (mouseImage.containsMouse ? Qt.alpha(theme.button.background_select, 0.6) : Qt.alpha(theme.button.background, 0.6))
         border.color: Settings.appearance.styleIcons === "image" ? Qt.alpha(theme.button.text, 0.6) : (mouseImage.containsPress ? Qt.alpha(theme.button.border_select, 0.6) : Qt.alpha(theme.button.border, 0.6))
         border.width: Settings.appearance.enableBorder ? ScalerService.s(2) : 0
@@ -49,7 +49,7 @@ RowLayout {
         Layout.preferredHeight: ScalerService.s(40)
         Layout.preferredWidth: ScalerService.s(40)
         anchors.margins: ScalerService.s(2)
-        radius: ScalerService.s(12)
+        radius: StyleService.radius(12)
         color: Settings.appearance.styleIcons === "icon" ? Qt.alpha(theme.button.text, 0.6) : (mouseIcon.containsMouse ? Qt.alpha(theme.button.background_select, 0.6) : Qt.alpha(theme.button.background, 0.6))
         border.color: Settings.appearance.styleIcons === "icon" ? Qt.alpha(theme.button.text, 0.6) : (mouseIcon.containsPress ? Qt.alpha(theme.button.border_select, 0.6) : Qt.alpha(theme.button.border, 0.6))
         border.width: Settings.appearance.enableBorder ? ScalerService.s(2) : 0

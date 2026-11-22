@@ -19,7 +19,7 @@ Item {
         Item {
             id: timeContainerVertical
 
-            Layout.fillWidth: parent
+            Layout.fillWidth: true
             Layout.preferredHeight: ScalerService.s(40)
 
             // Xoay container để hiển thị theo chiều dọc
@@ -73,7 +73,8 @@ Item {
                     spacing: ScalerService.s(8)
 
                     IconImage {
-                        path: WeatherService.getWeatherIcon(WeatherService.dataModel.current.condition.code, WeatherService.dataModel.current.is_day)
+                        path: WeatherService.dataModel?.current?.condition
+                            ? WeatherService.getWeatherIcon(WeatherService.dataModel.current.condition.code, WeatherService.dataModel.current.is_day) : ""
                         opacity: root.animationProgress > 0.4 ? 1 : 0
                         Layout.alignment: Qt.AlignHCenter
                     }
@@ -110,7 +111,7 @@ Item {
         // Flag ở trên cùng
         Item {
             id: flagContainer
-            Layout.fillWidth: parent
+            Layout.fillWidth: true
             Layout.preferredHeight: ScalerService.s(24)
 
             ButtonIconImage {

@@ -117,14 +117,9 @@ ColumnLayout {
                     Layout.preferredHeight: ScalerService.s(0)
                 }
 
-                ButtonIconText {
-                    fontFamily: "Symbols Nerd Font"
-                    name: "󰣇"
-                    textColor: theme.button.text
+                LauncherButton {
+                    iconSize: ScalerService.s(32)
                     Layout.alignment: Qt.AlignHCenter
-                    onClicked: {
-                        VisibleService.togglePanel("launcher");
-                    }
                     opacity: root.animationProgress > 0.3 ? 1 : 0
                 }
 

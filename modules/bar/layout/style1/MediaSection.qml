@@ -1,58 +1,97 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Quickshell
-import Quickshell.Io
-import Quickshell.Services.Mpris
-import qs.services
 import qs.commons
-import qs.components
-import "../../widget/" as Com
+import qs.services
 
-Rectangle {
+BarSection {
     id: root
-    color: theme.primary.background
-    border.color: theme.button.border
-    border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
-    radius: ScalerService.s(Settings.appearance.radius2)
-    anchors.centerIn: parent
-    property real animationProgress: 0
-    implicitWidth: root.animationProgress > 0.2 ? parent.width : 0
-    implicitHeight: root.animationProgress > 0.2 ? parent.height : 0
-    Behavior on implicitHeight {
-        NumberAnimation {
-            id: heightAnim
-            duration: 500
-            easing.type: Easing.OutCubic
-        }
-    }
-    Behavior on implicitWidth {
-        NumberAnimation {
-            id: widthAnim
-            duration: 500
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    property bool isVertical: Settings.bar.position === "left" || Settings.bar.position === "right"
-
-    Component {
-        id: horizontalLayout
-        Com.MediaSectionHorizontal {
-            animationProgress: root.animationProgress
-        }
-    }
-
-    Component {
-        id: verticalLayout
-        Com.MediaSectionVertical {
-            animationProgress: root.animationProgress
-        }
-    }
-    // UI Layout
-    Loader {
+    property var player: Players.mprisPlayer
+    readonly property bool hasPlayer: player !== null && player !== undefined
+    readonly property bool playing: hasPlayer && player.isPlaying
+    implicitWidth: ScalerService.s(vertical ? 40 : 340)
+    implicitHeight: ScalerService.s(vertical ? 160 : 50)
+    GridLayout {
+        columns: root.vertical ? 1 : 2
         anchors.fill: parent
-        anchors.margins: isVertical ? ScalerService.s(8) : ScalerService.s(10)
-        sourceComponent: isVertical ? verticalLayout : horizontalLayout
+        anchors.leftMargin: ScalerService.s(root.vertical ? 4 : 10)
+        anchors.rightMargin: ScalerService.s(root.vertical ? 4 : 10)
+        anchors.topMargin: ScalerService.s(4)
+        anchors.bottomMargin: ScalerService.s(4)
+        columnSpacing: ScalerService.s(6)
+        rowSpacing: ScalerService.s(6)
+        Item {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Item {
+                anchors.centerIn: parent
+                width: root.vertical ? parent.height : parent.width
+                height: root.vertical ? parent.width : parent.height
+                rotation: root.vertical ? -90 : 0
+                BarIconButton {
+                    anchors.fill: parent
+                    objectName: "bar-music-info"
+                    textOnly: true
+                    text: root.player?.trackTitle || "Music"
+                    panelName: "music"
+                    label: root.player?.trackTitle || "Not Playing"
+                    secondaryLabel: root.player?.trackArtist || "Unknown Artist"
+                    idlePhase: root.idlePhase
+                    animationsEnabled: root.animationsEnabled
+                }
+            }
+        }
+        GridLayout {
+            id: controls
+            Layout.alignment: Qt.AlignCenter
+            Layout.fillHeight: !root.vertical
+            columns: root.vertical ? 1 : 3
+            rowSpacing: 0
+            columnSpacing: 0
+            BarIconButton {
+                objectName: "bar-media-previous"
+                visible: !root.vertical
+                text: "Previous track"
+                name: "skip_previous"
+                imageStyle: false
+                motionType: "previous"
+                iconSize: ScalerService.s(32)
+                enabled: root.hasPlayer && root.player.canGoPrevious === true
+                idlePhase: root.idlePhase
+                idleIndex: 2
+                animationsEnabled: root.animationsEnabled
+                onClicked: if (root.player?.canGoPrevious) root.player.previous()
+            }
+            BarIconButton {
+                objectName: "bar-media-play"
+                text: root.hasPlayer ? (root.playing ? "Pause" : "Play") : "Open music"
+                name: root.hasPlayer ? (root.playing ? "pause" : "play_arrow") : "music_note"
+                panelName: root.hasPlayer ? "" : "music"
+                imageStyle: false
+                motionType: root.playing ? "pause" : "play"
+                activity: root.playing ? 1 : 0
+                iconSize: ScalerService.s(root.vertical ? 22 : 32)
+                idlePhase: root.idlePhase
+                idleIndex: 1
+                animationsEnabled: root.animationsEnabled
+                enabled: !root.hasPlayer || root.player.canTogglePlaying === true
+                onClicked: {
+                    if (root.hasPlayer && root.player.canTogglePlaying) root.player.togglePlaying();
+                }
+            }
+            BarIconButton {
+                objectName: "bar-media-next"
+                visible: !root.vertical
+                text: "Next track"
+                name: "skip_next"
+                imageStyle: false
+                motionType: "next"
+                iconSize: ScalerService.s(32)
+                enabled: root.hasPlayer && root.player.canGoNext === true
+                idlePhase: root.idlePhase
+                idleIndex: 2
+                animationsEnabled: root.animationsEnabled
+                onClicked: if (root.player?.canGoNext) root.player.next()
+            }
+        }
     }
 }

@@ -73,7 +73,7 @@ PanelWindow {
     anchors.fill: parent
 
     color: theme.primary.background
-    radius: ScalerService.s(16)
+    radius: StyleService.radius(16)
     border.width: ScalerService.s(3)
     border.color: theme.primary.foreground
     // Navigation buttons
@@ -103,7 +103,7 @@ PanelWindow {
               color: theme.button.background
               border.width: ScalerService.s(2)
               border.color: theme.button.border
-              radius: ScalerService.s(8)
+              radius: StyleService.radius(8)
               RowLayout {
                 anchors.margins: ScalerService.s(20)
                 IconText{

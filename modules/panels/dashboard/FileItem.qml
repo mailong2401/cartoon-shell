@@ -13,7 +13,7 @@ Rectangle {
 
   Layout.fillWidth: true
   Layout.preferredHeight: ScalerService.s(35)
-  radius: ScalerService.s(12)
+  radius: StyleService.radius(12)
   color: mouseArea.containsMouse ? theme.button.background_select : theme.primary.background
 
   Behavior on color {
@@ -52,9 +52,5 @@ Rectangle {
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
 
-    onClicked: {
-      // Add click action here
-      console.log("Clicked:", root.label);
-    }
   }
 }

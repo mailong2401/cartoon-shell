@@ -69,7 +69,7 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    name: WeatherService.dataModel.current.condition.text
+                    name: WeatherService.dataModel?.current?.condition?.text || "..."
                     size: "small"
                     color: theme.primary.dim_foreground
                     elide: Text.ElideRight
@@ -79,11 +79,12 @@ Item {
                 RowLayout {
                     spacing: 0
                     IconImage {
-                        path: WeatherService.getWeatherIcon(WeatherService.dataModel.current.condition.code, WeatherService.dataModel.current.is_day)
+                        path: WeatherService.dataModel?.current?.condition
+                            ? WeatherService.getWeatherIcon(WeatherService.dataModel.current.condition.code, WeatherService.dataModel.current.is_day) : ""
                         size: "normal"
                     }
                     CustomText {
-                        name: `${WeatherService.dataModel.current.temp_c}` || "Đang tải..."
+                        name: String(WeatherService.dataModel?.current?.temp_c ?? "...")
                         Layout.alignment: Qt.AlignHCenter
                         size: "xl"
                         isBold: true
@@ -126,7 +127,7 @@ Item {
                 }
                 CustomText {
                     Layout.fillWidth: true
-                    name: `Feels like: ${WeatherService.dataModel.current.feelslike_c}°C`
+                    name: WeatherService.dataModel?.current?.feelslike_c !== undefined ? `Feels like: ${WeatherService.dataModel.current.feelslike_c}°C` : "..."
                     color: theme.primary.dim_foreground
                     size: "small"
                     elide: Text.ElideRight

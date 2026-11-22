@@ -27,7 +27,7 @@ Rectangle {
     width: ScalerService.s(350)
     height: ScalerService.s(350)
     color: "transparent"
-    radius: ScalerService.s(10)
+    radius: StyleService.radius(10)
 
     property var weekdayLabels: {
         const w = lang?.calendar?.weekdays;
@@ -180,7 +180,7 @@ Rectangle {
                             else
                                 return "transparent";
                         }
-                        radius: ScalerService.s(20)
+                        radius: StyleService.radius(20)
 
                         CustomText {
                             name: modelData.day

@@ -25,7 +25,7 @@ Item {
   Rectangle {
     id: batteryBody
     anchors.fill: parent
-    radius: ScalerService.s(3)
+    radius: IconThemeService.themeName === "pixel" ? 0 : ScalerService.s(3)
     border.color: root.textColor
     border.width: ScalerService.s(2)
     color: "transparent"
@@ -37,7 +37,7 @@ Item {
       y: parent.height / 2 - ScalerService.s(3)
       width: ScalerService.s(4)
       height: ScalerService.s(6)
-      radius: ScalerService.s(1)
+      radius: IconThemeService.themeName === "pixel" ? 0 : ScalerService.s(1)
       color: root.textColor
     }
     
@@ -50,8 +50,10 @@ Item {
         bottom: parent.bottom
         margins: ScalerService.s(2)
       }
-      width: (parent.width - ScalerService.s(4)) * Math.min(1, Math.max(0, root.percent / 100))
-      radius: ScalerService.s(1)
+      width: IconThemeService.themeName === "pixel"
+          ? Math.floor((parent.width - ScalerService.s(4)) * Math.min(1, Math.max(0, root.percent / 100)) / ScalerService.s(2)) * ScalerService.s(2)
+          : (parent.width - ScalerService.s(4)) * Math.min(1, Math.max(0, root.percent / 100))
+      radius: IconThemeService.themeName === "pixel" ? 0 : ScalerService.s(1)
       color: getBatteryColor()
       
       Behavior on width {

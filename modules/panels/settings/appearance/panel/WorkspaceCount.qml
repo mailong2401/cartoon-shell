@@ -17,8 +17,9 @@ ColumnLayout {
         Item {
             Layout.fillWidth: true
         }
-        ButtonIconText {
+        SettingsIconButton {
             name: "add"
+            text: Settings.general.lang === "vi" ? "Thêm workspace" : "Add workspace"
             onClicked: {
                 // Giới hạn tối đa là 10
                 if (Settings.bar.workspaceCount < 10) {
@@ -31,8 +32,9 @@ ColumnLayout {
             name: Settings.bar.workspaceCount
             size: "normal"
         }
-        ButtonIconText {
+        SettingsIconButton {
             name: "remove"
+            text: Settings.general.lang === "vi" ? "Bớt workspace" : "Remove workspace"
             onClicked: {
                 // Giới hạn tối thiểu là 2
                 if (Settings.bar.workspaceCount > 2) {

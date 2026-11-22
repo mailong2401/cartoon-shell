@@ -1,0 +1,4 @@
+# Reproducible local knowledge graph and extraction cache
+/graphify-out/
+__pycache__/
+*.pyc

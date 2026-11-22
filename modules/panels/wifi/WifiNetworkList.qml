@@ -38,11 +38,11 @@ ColumnLayout {
         policy: ScrollBar.AsNeeded
         background: Rectangle {
           color: theme.primary.dim_background
-          radius: ScalerService.s(3)
+          radius: StyleService.radius(3)
         }
         contentItem: Rectangle {
           color: theme.normal.blue
-          radius: ScalerService.s(3)
+          radius: StyleService.radius(3)
         }
       }
 

@@ -63,7 +63,8 @@ Item {
             anchors.margins: ScalerService.s(20)
             spacing: ScalerService.s(20)
             Loader {
-                anchors.fill: parent
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
                 active: true
 

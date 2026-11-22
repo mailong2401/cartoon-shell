@@ -8,7 +8,7 @@ Rectangle {
   Layout.fillWidth: true
   Layout.fillHeight: true
   Layout.minimumHeight: ScalerService.s(100)
-  radius: ScalerService.s(12)
+  radius: StyleService.radius(12)
   color: Qt.alpha(theme.primary.dim_background, 0.3)
 
   clip: true
@@ -52,7 +52,7 @@ Rectangle {
         : 0
         height: cavaService ? Math.max(ScalerService.s(4), (cavaService.values[index] / 100) * cavaRow.height) : 0
         anchors.bottom: parent.bottom
-        radius: ScalerService.s(2)
+        radius: StyleService.radius(2)
         color: {
           if (!cavaService) return theme.normal.blue;
           var ratio = cavaService.values[index] / 100;
@@ -81,8 +81,8 @@ Rectangle {
       text: !Players.mprisPlayer?.isPlaying
       ? (lang.musicPanel?.notPlaying || "Not playing")
       : (lang.musicPanel?.loading || "Loading...")
-      font.family: "ComicShannsMono Nerd Font"
-      font.pixelSize: ScalerService.s(14)
+      font.family: FontService.family
+      font.pixelSize: FontService.pixelSize(14, FontService.family)
       color: theme.primary.dim_foreground
     }
   }

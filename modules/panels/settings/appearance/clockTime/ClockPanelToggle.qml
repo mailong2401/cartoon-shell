@@ -16,8 +16,8 @@ Item {
         Text {
             text: lang.appearance?.clock_panel_label || "Bảng đồng hồ:"
             color: theme.primary.foreground
-            font.family: "ComicShannsMono Nerd Font"
-            font.pixelSize: ScalerService.s(16)
+            font.family: FontService.family
+            font.pixelSize: FontService.pixelSize(16, FontService.family)
             Layout.alignment: Qt.AlignVCenter | Qt.AlignLeft
         }
 

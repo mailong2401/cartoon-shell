@@ -12,7 +12,7 @@ Rectangle {
     property string position: ""
     property bool isSelected: false
 
-    radius: ScalerService.s(10)
+    radius: StyleService.radius(10)
     color: isSelected ? Qt.alpha(theme.button.text, 0.6) : (mouseArea.containsMouse ? Qt.alpha(theme.button.background_select, 0.6) : Qt.alpha(theme.button.background, 0.6))
 
     border.color: isSelected ? Qt.alpha(theme.button.text, 0.6) : (mouseArea.containsPress ? Qt.alpha(theme.button.border_select, 0.6) : Qt.alpha(theme.button.border, 0.6))
@@ -28,7 +28,7 @@ Rectangle {
             id: barIndicator
             Layout.preferredWidth: isHorizontal ? ScalerService.s(60) : ScalerService.s(10)
             Layout.preferredHeight: isHorizontal ? ScalerService.s(10) : ScalerService.s(40)
-            radius: ScalerService.s(3)
+            radius: StyleService.radius(3)
             color: isSelected ? theme.button.text : theme.primary.dim_foreground
 
             // Layout order cho left/right
@@ -46,7 +46,7 @@ Rectangle {
             text: label
             color: isSelected ? theme.button.text : theme.primary.foreground
             font {
-                family: "ComicShannsMono Nerd Font"
+                family: FontService.family
                 pixelSize: ScalerService.s(14)
             }
 

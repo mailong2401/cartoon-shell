@@ -29,9 +29,9 @@ Item {
         Text {
           text: "Audio Settings"
           color: theme.primary.foreground
-          font.pixelSize: ScalerService.s(24)
+          font.pixelSize: FontService.pixelSize(24, FontService.family)
           font.bold: true
-          font.family: "ComicShannsMono Nerd Font"
+          font.family: FontService.family
         }
       }
 

@@ -11,7 +11,7 @@ Item {
     anchors.fill: parent
     border.width: ScalerService.s(1)
     border.color: theme.primary.foreground
-    radius: ScalerService.s(16)
+    radius: StyleService.radius(16)
     color: theme.primary.dim_background
     ColumnLayout {
       anchors.fill: parent

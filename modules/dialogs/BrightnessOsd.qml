@@ -59,7 +59,8 @@ Scope {
         anchors.fill: parent
         border.color: theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
         color: theme.primary.background
 
         ColumnLayout {
@@ -107,7 +108,7 @@ Scope {
             Rectangle {
               Layout.fillWidth: true
               Layout.preferredHeight: ScalerService.s(20)
-              radius: ScalerService.s(20)
+              radius: StyleService.radius(20)
               color: theme.primary.dim_background
               Rectangle {
                 anchors {
@@ -131,7 +132,7 @@ Scope {
                 x: parent.width * (1.0 / 1.0) - width / 2
                 width: ScalerService.s(3)
                 height: parent.height
-                radius: ScalerService.s(1.5)
+                radius: StyleService.radius(1.5)
                 color: "white"
                 opacity: 0.6
               }

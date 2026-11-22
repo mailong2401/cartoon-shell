@@ -36,7 +36,8 @@ ColumnLayout {
         color: mouseAreaLogout.containsMouse ? theme.button.background_select : theme.primary.background
         border.color: mouseAreaLogout.containsPress ? theme.button.border_select : theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
 
         IconImage {
           path: "system/sys-exit.png"
@@ -81,7 +82,7 @@ ColumnLayout {
         color: mouseAreaSleep.containsMouse ? theme.button.background_select : theme.primary.background
         border.color: mouseAreaSleep.containsPress ? theme.button.border_select : theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
 
         IconImage {
           path: "system/sys-sleep.png"
@@ -127,7 +128,7 @@ ColumnLayout {
         color: mouseAreaRestart.containsMouse ? theme.button.background_select : theme.primary.background
         border.color: mouseAreaRestart.containsPress ? theme.button.border_select : theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
 
         IconImage {
           path: "system/sys-reboot.png"
@@ -170,7 +171,7 @@ ColumnLayout {
         color: mouseAreaShutdown.containsMouse ? theme.button.background_select : theme.primary.background
         border.color: mouseAreaShutdown.containsPress ? theme.button.border_select : theme.button.border
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
 
         IconImage {
           path: "system/poweroff.png"

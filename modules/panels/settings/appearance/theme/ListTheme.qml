@@ -8,8 +8,9 @@ import qs.services
 
 ColumnLayout {
     id: root
-    width: parent.width
-    spacing: ScalerService.s(15)
+    Layout.fillWidth: true
+    readonly property bool compact: width < ScalerService.s(650)
+    spacing: ScalerService.s(8)
     property real animationProgress: 0
 
     SequentialAnimation on animationProgress {
@@ -24,7 +25,7 @@ ColumnLayout {
     }
 
     CustomText {
-        text: "Preset Themes"
+        text: Settings.general.lang === "vi" ? "Bảng màu Cartoon" : "Cartoon color palettes"
         color: theme.primary ? theme.primary.foreground : "#d8dee9"
         opacity: root.animationProgress > 0.1 ? 1 : 0
         size: "small"
@@ -39,7 +40,8 @@ ColumnLayout {
 
     GridLayout {
         Layout.fillWidth: true
-        columns: 3  // Đã sửa từ: panelManager.fullsetting ? 5 : 3
+        columns: root.compact ? 4 : 3
+        uniformCellWidths: true
         columnSpacing: ScalerService.s(10)  // Đã sửa từ: panelManager.fullsetting ? 15 : 10
         rowSpacing: ScalerService.s(10)  // Đã sửa từ: panelManager.fullsetting ? 15 : 10
 
@@ -85,8 +87,9 @@ ColumnLayout {
             delegate: Rectangle {
                 id: themeDelegate
                 Layout.fillWidth: true
-                Layout.preferredHeight: ScalerService.s(60)
-                radius: ScalerService.s(8)
+                Layout.minimumWidth: 0
+                Layout.preferredHeight: ScalerService.s(root.compact ? 40 : 60)
+                radius: StyleService.radius(8)
 
                 opacity: 0
 
@@ -119,16 +122,7 @@ ColumnLayout {
                     onClicked: {
                         SoundService.playSound("pick");
                         if (Settings.appearance.theme !== modal.type) {
-                            Settings.appearance.theme = modal.type;
-
-                            if (modal.type === "matugen") {
-                                Settings.appearance.dynamic = true;
-                            } else {
-                                Settings.appearance.dynamic = false;
-                            }
-
-                            // Không cần gọi reloadTimer vì ThemeService sẽ tự động load
-                            console.log("Theme changed to:", modal.type, "dynamic:", Settings.appearance.dynamic);
+                            ThemeService.changeTheme(modal.type);
                         }
                     }
                 }
@@ -138,13 +132,13 @@ ColumnLayout {
                     visible: Settings.appearance.theme === modal.type
                     width: ScalerService.s(20)
                     height: ScalerService.s(20)
-                    radius: ScalerService.s(10)
+                    radius: StyleService.radius(10)
                     color: theme.button.text
                     anchors.top: parent.top
                     anchors.right: parent.right
                     anchors.margins: ScalerService.s(5)
 
-                    IconText {
+                    SettingsIcon {
                         name: "check"
                         size: "xs"
                         textColor: theme.primary.background
@@ -154,13 +148,13 @@ ColumnLayout {
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.margins: ScalerService.s(10)
-                    spacing: ScalerService.s(10)
+                    anchors.margins: ScalerService.s(root.compact ? 5 : 10)
+                    spacing: ScalerService.s(root.compact ? 5 : 10)
 
                     Rectangle {
-                        Layout.preferredWidth: ScalerService.s(40)
-                        Layout.preferredHeight: ScalerService.s(40)
-                        radius: ScalerService.s(6)
+                        Layout.preferredWidth: ScalerService.s(root.compact ? 18 : 40)
+                        Layout.preferredHeight: ScalerService.s(root.compact ? 24 : 40)
+                        radius: StyleService.radius(6)
                         color: modal.accent
                     }
 
@@ -168,7 +162,10 @@ ColumnLayout {
                         name: modal.name
                         color: theme.primary ? theme.primary.foreground : "#d8dee9"
                         wrapMode: Text.WordWrap
-                        width: ScalerService.s(40)
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        maximumLineCount: 2
+                        elide: Text.ElideRight
                         horizontalAlignment: Text.AlignLeft
                         isBold: true
                         size: "xs"

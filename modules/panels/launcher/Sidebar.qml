@@ -10,6 +10,8 @@ Rectangle {
     id: root
     Layout.preferredWidth: ScalerService.s(210)
     property real animationProgress: 0
+    property real iconIdlePhase: 0
+    property bool iconMotionEnabled: true
 
     SequentialAnimation on animationProgress {
         running: true
@@ -45,6 +47,7 @@ Rectangle {
             Layout.preferredHeight: ScalerService.s(60)
             CustomRectangle {
                 id: launcherButton
+                objectName: "launcher-sidebar-launcher"
                 anchors.centerIn: parent
                 implicitWidth: root.animationProgress > 0.1 ? parent.width : 0
                 implicitHeight: root.animationProgress > 0.1 ? parent.height : 0
@@ -52,23 +55,25 @@ Rectangle {
                 border.color: mouseAreaLauncher.containsPress ? theme.button.border_select : theme.button.border
                 border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
                 radius: ScalerService.s(Settings.appearance.radius3)
-                scale: mouseAreaLauncher.containsPress ? 0.98 : 1.0
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: ScalerService.s(8)
 
-                    IconImage {
-                        path: "launcher/dashboard"
-                        rotation: mouseAreaLauncher.containsMouse ? 0 : 90
-                        opacity: root.animationProgress > 0.2 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "image"
-                    }
-                    IconText {
+                    LauncherPanelIcon {
+                        id: launcherIcon
+                        objectName: "launcher-sidebar-icon-launcher"
+                        Layout.preferredWidth: ScalerService.s(32)
+                        Layout.preferredHeight: ScalerService.s(32)
+                        path: "launcher/dashboard.png"
                         name: "apps"
-                        textColor: theme.button.text
+                        idlePhase: root.iconIdlePhase
+                        idleIndex: 0
+                        animationsEnabled: root.iconMotionEnabled
+                        hovered: mouseAreaLauncher.containsMouse
+                        pressed: mouseAreaLauncher.pressed
+                        pointerX: mouseAreaLauncher.containsMouse ? (mouseAreaLauncher.mouseX / mouseAreaLauncher.width - 0.5) * 2 : 0
                         opacity: root.animationProgress > 0.2 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -88,7 +93,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(4)
                         Layout.preferredHeight: ScalerService.s(20)
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.normal.green
                         visible: false // Sẽ được điều khiển bởi trạng thái selected
                         opacity: mouseAreaLauncher.containsMouse ? 1.0 : 0.8
@@ -114,6 +119,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        launcherIcon.playClick();
                         SoundService.playSound("pick");
                         VisibleService.togglePanel("listLauncher");
                     }
@@ -130,6 +136,7 @@ Rectangle {
             Layout.preferredHeight: ScalerService.s(60)
             CustomRectangle {
                 id: settingsButton
+                objectName: "launcher-sidebar-settings"
                 implicitWidth: root.animationProgress > 0.2 ? parent.width : 0
                 implicitHeight: root.animationProgress > 0.2 ? parent.height : 0
                 anchors.centerIn: parent
@@ -138,24 +145,25 @@ Rectangle {
                 color: mouseAreaSettings.containsMouse ? Qt.alpha(theme.button.background_select, 0.6) : Qt.alpha(theme.button.background, 0.6)
                 border.color: mouseAreaSettings.containsPress ? theme.button.border_select : theme.button.border
 
-                scale: mouseAreaSettings.containsPress ? 0.98 : 1.0
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: ScalerService.s(8)
 
-                    IconImage {
+                    LauncherPanelIcon {
+                        id: settingsIcon
+                        objectName: "launcher-sidebar-icon-settings"
+                        Layout.preferredWidth: ScalerService.s(32)
+                        Layout.preferredHeight: ScalerService.s(32)
                         path: "system/setting.png"
-                        rotation: mouseAreaSettings.containsMouse ? 360 : 0
-                        opacity: root.animationProgress > 0.3 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "image"
-                    }
-                    IconText {
                         name: "settings"
-                        rotation: mouseAreaSettings.containsMouse ? 360 : 0
+                        idlePhase: root.iconIdlePhase
+                        idleIndex: 1
+                        animationsEnabled: root.iconMotionEnabled
+                        hovered: mouseAreaSettings.containsMouse
+                        pressed: mouseAreaSettings.pressed
+                        pointerX: mouseAreaSettings.containsMouse ? (mouseAreaSettings.mouseX / mouseAreaSettings.width - 0.5) * 2 : 0
                         opacity: root.animationProgress > 0.3 ? 1 : 0
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -175,7 +183,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(4)
                         Layout.preferredHeight: ScalerService.s(20)
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.normal.blue
                         visible: false // Sẽ được điều khiển bởi trạng thái selected
                         opacity: mouseAreaSettings.containsMouse ? 1.0 : 0.8
@@ -201,6 +209,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        settingsIcon.playClick();
                         SoundService.playSound("pick");
                         VisibleService.togglePanel("setting");
                     }
@@ -217,6 +226,7 @@ Rectangle {
             Layout.preferredHeight: ScalerService.s(60)
             CustomRectangle {
                 id: sleepButton
+                objectName: "launcher-sidebar-sleep"
                 anchors.centerIn: parent
                 implicitWidth: root.animationProgress > 0.3 ? parent.width : 0
                 implicitHeight: root.animationProgress > 0.3 ? parent.height : 0
@@ -224,23 +234,25 @@ Rectangle {
                 border.color: mouseAreaSleep.containsPress ? theme.button.border_select : theme.button.border
                 border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
                 radius: ScalerService.s(Settings.appearance.radius3)
-                scale: mouseAreaSleep.containsPress ? 0.98 : 1.0
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: ScalerService.s(8)
 
-                    IconImage {
+                    LauncherPanelIcon {
+                        id: sleepIcon
+                        objectName: "launcher-sidebar-icon-sleep"
+                        Layout.preferredWidth: ScalerService.s(32)
+                        Layout.preferredHeight: ScalerService.s(32)
                         path: "system/sys-sleep.png"
-                        rotation: mouseAreaSleep.containsMouse ? 5 : 0
-                        opacity: root.animationProgress > 0.4 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "image"
-                    }
-                    IconText {
                         name: "moon_stars"
+                        idlePhase: root.iconIdlePhase
+                        idleIndex: 2
+                        animationsEnabled: root.iconMotionEnabled
+                        hovered: mouseAreaSleep.containsMouse
+                        pressed: mouseAreaSleep.pressed
+                        pointerX: mouseAreaSleep.containsMouse ? (mouseAreaSleep.mouseX / mouseAreaSleep.width - 0.5) * 2 : 0
                         opacity: root.animationProgress > 0.4 ? 1 : 0
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -259,7 +271,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(4)
                         Layout.preferredHeight: ScalerService.s(20)
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.normal.blue
                         visible: false
                         opacity: mouseAreaSleep.containsMouse ? 1.0 : 0.8
@@ -284,6 +296,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        sleepIcon.playClick();
                         SoundService.playSound("pick");
                         showConfirmDialog("sleep", lang?.confirm?.sleep || "chuyển sang chế độ ngủ");
                     }
@@ -300,6 +313,7 @@ Rectangle {
             Layout.preferredHeight: ScalerService.s(60)
             CustomRectangle {
                 id: lockButton
+                objectName: "launcher-sidebar-lock"
                 anchors.centerIn: parent
                 implicitWidth: root.animationProgress > 0.4 ? parent.width : 0
                 implicitHeight: root.animationProgress > 0.4 ? parent.height : 0
@@ -307,23 +321,25 @@ Rectangle {
                 border.color: mouseAreaLock.containsPress ? theme.button.border_select : theme.button.border
                 border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
                 radius: ScalerService.s(Settings.appearance.radius3)
-                scale: mouseAreaLock.containsPress ? 0.98 : 1.0
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: ScalerService.s(8)
 
-                    IconImage {
+                    LauncherPanelIcon {
+                        id: lockIcon
+                        objectName: "launcher-sidebar-icon-lock"
+                        Layout.preferredWidth: ScalerService.s(32)
+                        Layout.preferredHeight: ScalerService.s(32)
                         path: "system/sys-lock.png"
-                        rotation: mouseAreaLock.containsMouse ? 5 : 0
-                        opacity: root.animationProgress > 0.5 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "image"
-                    }
-                    IconText {
                         name: "lock_clock"
+                        idlePhase: root.iconIdlePhase
+                        idleIndex: 3
+                        animationsEnabled: root.iconMotionEnabled
+                        hovered: mouseAreaLock.containsMouse
+                        pressed: mouseAreaLock.pressed
+                        pointerX: mouseAreaLock.containsMouse ? (mouseAreaLock.mouseX / mouseAreaLock.width - 0.5) * 2 : 0
                         opacity: root.animationProgress > 0.5 ? 1 : 0
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -342,7 +358,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(4)
                         Layout.preferredHeight: ScalerService.s(20)
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.normal.blue
                         visible: false
                         opacity: mouseAreaLock.containsMouse ? 1.0 : 0.8
@@ -367,6 +383,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        lockIcon.playClick();
                         SoundService.playSound("pick");
                         showConfirmDialog("lock", lang?.confirm?.lock || "khóa màn hình");
                     }
@@ -383,6 +400,7 @@ Rectangle {
             Layout.preferredHeight: ScalerService.s(60)
             CustomRectangle {
                 id: logoutButton
+                objectName: "launcher-sidebar-logout"
                 anchors.centerIn: parent
                 implicitWidth: root.animationProgress > 0.5 ? parent.width : 0
                 implicitHeight: root.animationProgress > 0.5 ? parent.height : 0
@@ -390,23 +408,25 @@ Rectangle {
                 border.color: mouseAreaLogout.containsPress ? theme.button.border_select : theme.button.border
                 border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
                 radius: ScalerService.s(Settings.appearance.radius3)
-                scale: mouseAreaLogout.containsPress ? 0.98 : 1.0
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: ScalerService.s(8)
 
-                    IconImage {
+                    LauncherPanelIcon {
+                        id: logoutIcon
+                        objectName: "launcher-sidebar-icon-logout"
+                        Layout.preferredWidth: ScalerService.s(32)
+                        Layout.preferredHeight: ScalerService.s(32)
                         path: "system/sys-exit.png"
-                        rotation: mouseAreaLogout.containsMouse ? -5 : 0
-                        opacity: root.animationProgress > 0.6 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "image"
-                    }
-                    IconText {
                         name: "logout"
+                        idlePhase: root.iconIdlePhase
+                        idleIndex: 4
+                        animationsEnabled: root.iconMotionEnabled
+                        hovered: mouseAreaLogout.containsMouse
+                        pressed: mouseAreaLogout.pressed
+                        pointerX: mouseAreaLogout.containsMouse ? (mouseAreaLogout.mouseX / mouseAreaLogout.width - 0.5) * 2 : 0
                         opacity: root.animationProgress > 0.6 ? 1 : 0
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -425,7 +445,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(4)
                         Layout.preferredHeight: ScalerService.s(20)
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.normal.blue
                         visible: false
                         opacity: mouseAreaLogout.containsMouse ? 1.0 : 0.8
@@ -450,6 +470,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        logoutIcon.playClick();
                         SoundService.playSound("pick");
                         showConfirmDialog("logout", lang?.confirm?.logout || "đăng xuất");
                     }
@@ -466,6 +487,7 @@ Rectangle {
             Layout.preferredHeight: ScalerService.s(60)
             CustomRectangle {
                 id: restartButton
+                objectName: "launcher-sidebar-restart"
                 anchors.centerIn: parent
                 implicitWidth: root.animationProgress > 0.6 ? parent.width : 0
                 implicitHeight: root.animationProgress > 0.6 ? parent.height : 0
@@ -473,23 +495,25 @@ Rectangle {
                 border.color: mouseAreaRestart.containsPress ? theme.button.border_select : theme.button.border
                 border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
                 radius: ScalerService.s(Settings.appearance.radius3)
-                scale: mouseAreaRestart.containsPress ? 0.98 : 1.0
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: ScalerService.s(8)
 
-                    IconImage {
+                    LauncherPanelIcon {
+                        id: restartIcon
+                        objectName: "launcher-sidebar-icon-restart"
+                        Layout.preferredWidth: ScalerService.s(32)
+                        Layout.preferredHeight: ScalerService.s(32)
                         path: "system/sys-reboot.png"
-                        rotation: mouseAreaRestart.containsMouse ? 180 : 0
-                        opacity: root.animationProgress > 0.7 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "image"
-                    }
-                    IconText {
                         name: "refresh"
+                        idlePhase: root.iconIdlePhase
+                        idleIndex: 5
+                        animationsEnabled: root.iconMotionEnabled
+                        hovered: mouseAreaRestart.containsMouse
+                        pressed: mouseAreaRestart.pressed
+                        pointerX: mouseAreaRestart.containsMouse ? (mouseAreaRestart.mouseX / mouseAreaRestart.width - 0.5) * 2 : 0
                         opacity: root.animationProgress > 0.7 ? 1 : 0
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -508,7 +532,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(4)
                         Layout.preferredHeight: ScalerService.s(20)
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.normal.blue
                         visible: false
                         opacity: mouseAreaRestart.containsMouse ? 1.0 : 0.8
@@ -533,6 +557,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        restartIcon.playClick();
                         SoundService.playSound("pick");
                         showConfirmDialog("restart", lang?.confirm?.restart || "khởi động lại");
                     }
@@ -549,6 +574,7 @@ Rectangle {
             Layout.preferredHeight: ScalerService.s(60)
             CustomRectangle {
                 id: shutdownButton
+                objectName: "launcher-sidebar-shutdown"
                 anchors.centerIn: parent
                 implicitWidth: root.animationProgress > 0.7 ? parent.width : 0
                 implicitHeight: root.animationProgress > 0.7 ? parent.height : 0
@@ -556,23 +582,25 @@ Rectangle {
                 border.color: mouseAreaShutdown.containsPress ? theme.button.border_select : theme.button.border
                 border.width: Settings.appearance.enableBorder ? ScalerService.s(1) : 0
                 radius: ScalerService.s(Settings.appearance.radius3)
-                scale: mouseAreaShutdown.containsPress ? 0.98 : 1.0
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: ScalerService.s(8)
 
-                    IconImage {
+                    LauncherPanelIcon {
+                        id: shutdownIcon
+                        objectName: "launcher-sidebar-icon-shutdown"
+                        Layout.preferredWidth: ScalerService.s(32)
+                        Layout.preferredHeight: ScalerService.s(32)
                         path: "system/poweroff.png"
-                        scale: mouseAreaShutdown.containsMouse ? 1.1 : 1.0
-                        opacity: root.animationProgress > 0.8 ? 1 : 0
-                        visible: Settings.appearance.styleIcons === "image"
-                    }
-                    IconText {
                         name: "power_settings_new"
-                        opacity: root.animationProgress > 0.7 ? 1 : 0
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
+                        idlePhase: root.iconIdlePhase
+                        idleIndex: 6
+                        animationsEnabled: root.iconMotionEnabled
+                        hovered: mouseAreaShutdown.containsMouse
+                        pressed: mouseAreaShutdown.pressed
+                        pointerX: mouseAreaShutdown.containsMouse ? (mouseAreaShutdown.mouseX / mouseAreaShutdown.width - 0.5) * 2 : 0
+                        opacity: root.animationProgress > 0.8 ? 1 : 0
                     }
 
                     CustomText {
@@ -591,7 +619,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: ScalerService.s(4)
                         Layout.preferredHeight: ScalerService.s(20)
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.normal.blue
                         visible: false
                         opacity: mouseAreaShutdown.containsMouse ? 1.0 : 0.8
@@ -616,6 +644,7 @@ Rectangle {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        shutdownIcon.playClick();
                         SoundService.playSound("pick");
                         showConfirmDialog("shutdown", lang?.confirm?.shutdown || "tắt máy");
                     }

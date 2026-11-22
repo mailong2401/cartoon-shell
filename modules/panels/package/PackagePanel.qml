@@ -202,7 +202,8 @@ PanelWindow {
   Rectangle {
     anchors.fill: parent
     radius: ScalerService.s(Settings.appearance.radius1)
-    border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+    RetroFrame {}
+    border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
     border.color: theme.primary.foreground
     color: theme.primary.background
 
@@ -399,7 +400,7 @@ PanelWindow {
               Layout.fillWidth: true
               Layout.preferredHeight: contentHeader.implicitHeight + ScalerService.s(20)
 
-              radius: ScalerService.s(16)
+              radius: StyleService.radius(16)
 
               color: theme.button.background
               border.width: ScalerService.s(2)
@@ -452,7 +453,7 @@ PanelWindow {
 
                 implicitHeight: contentColumn.implicitHeight + ScalerService.s(20)
 
-                radius: ScalerService.s(14)
+                radius: StyleService.radius(14)
 
                 color: theme.button.background
                 border.width: ScalerService.s(1)
@@ -495,7 +496,7 @@ PanelWindow {
 
               implicitHeight: depColumn.implicitHeight + ScalerService.s(20)
 
-              radius: ScalerService.s(14)
+              radius: StyleService.radius(14)
 
               color: theme.button.background
 
@@ -537,7 +538,7 @@ PanelWindow {
 
               implicitHeight: optDepColumn.implicitHeight + ScalerService.s(20)
 
-              radius: ScalerService.s(14)
+              radius: StyleService.radius(14)
 
               color: theme.button.background
 

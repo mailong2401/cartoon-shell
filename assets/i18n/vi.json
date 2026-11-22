@@ -1,5 +1,22 @@
 {
   "settings": {
+    "navigation": {
+      "language": "Ngôn ngữ & Khu vực",
+      "datetime": "Ngày & Giờ",
+      "session": "Khởi động",
+      "behavior": "Hành vi",
+      "notifications": "Thông báo",
+      "privacy": "Quyền riêng tư",
+      "theme": "Chủ đề",
+      "panel": "Thanh panel",
+      "clock": "Đồng hồ",
+      "fonts": "Phông chữ",
+      "icons": "Biểu tượng",
+      "effects": "Hiệu ứng",
+      "layout": "Bố cục",
+      "wallpaper": "Hình nền",
+      "refresh_fonts": "Tải lại phông chữ"
+    },
     "title": "Cài đặt",
     "general": "Chung",
     "appearance": "Giao diện",
@@ -48,6 +65,11 @@
     "notification_performance": "Thông báo hiệu suất"
   },
   "appearance": {
+    "icon_settings_title": "Cài đặt biểu tượng",
+    "icon_theme_label": "Bộ biểu tượng",
+    "icon_theme_description": "Đổi biểu tượng trên toàn bộ giao diện. Lựa chọn được lưu tự động.",
+    "icon_theme_classic": "Gốc",
+    "icon_theme_pixel": "Pixel",
     "title": "Giao diện",
     "theme_label": "Chủ đề:",
     "theme_light": "Sáng",

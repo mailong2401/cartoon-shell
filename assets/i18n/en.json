@@ -1,5 +1,22 @@
 {
   "settings": {
+    "navigation": {
+      "language": "Language & Region",
+      "datetime": "Date & Time",
+      "session": "Startup",
+      "behavior": "Behavior",
+      "notifications": "Notifications",
+      "privacy": "Privacy",
+      "theme": "Theme",
+      "panel": "Panel",
+      "clock": "Clock",
+      "fonts": "Fonts",
+      "icons": "Icons",
+      "effects": "Effects",
+      "layout": "Layout",
+      "wallpaper": "Wallpaper",
+      "refresh_fonts": "Refresh fonts"
+    },
     "title": "Settings",
     "general": "General",
     "appearance": "Appearance",
@@ -48,6 +65,11 @@
     "notification_performance": "Performance notifications"
   },
   "appearance": {
+    "icon_settings_title": "Icons Settings",
+    "icon_theme_label": "Icon theme",
+    "icon_theme_description": "Change icons across the shell. Your choice is saved automatically.",
+    "icon_theme_classic": "Original",
+    "icon_theme_pixel": "Pixel",
     "title": "Appearance",
     "theme_label": "Theme:",
     "theme_light": "Light",

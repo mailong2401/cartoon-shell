@@ -80,12 +80,13 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(12)
 
-                    IconImage {
+                    SettingsIcon {
+                        name: "home"
+                        textColor: theme.button.text
                         path: "settings/home.png"
                         opacity: root.animationProgress > 0.5 ? 1 : 0
                         rotation: mouseAreaGeneral.containsMouse ? 20 : 0
                         scale: mouseAreaGeneral.containsMouse ? 1.05 : 1.0
-                        visible: Settings.appearance.styleIcons === "image"
                         Behavior on rotation {
                             NumberAnimation {
                                 duration: 500
@@ -96,11 +97,6 @@ Rectangle {
                                 duration: 200
                             }
                         }
-                    }
-                    IconText {
-                        name: "home"
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -115,7 +111,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: root.currentIndex === 0 ? ScalerService.s(4) : 0
                         Layout.preferredHeight: root.currentIndex === 0 ? ScalerService.s(20) : 0
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.button.text
                         visible: root.currentIndex === 0
                         scale: root.currentIndex === 0 ? 1.0 : 0.0
@@ -173,12 +169,13 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(12)
 
-                    IconImage {
+                    SettingsIcon {
+                        name: "format_paint"
+                        textColor: theme.button.text
                         path: "settings/paint-brush.png"
                         opacity: root.animationProgress > 0.55 ? 1 : 0
                         rotation: mouseAreaAppearance.containsMouse ? -20 : 0
                         scale: mouseAreaAppearance.containsMouse ? 1.05 : 1.0
-                        visible: Settings.appearance.styleIcons === "image"
                         Behavior on rotation {
                             NumberAnimation {
                                 duration: 500
@@ -189,11 +186,6 @@ Rectangle {
                                 duration: 200
                             }
                         }
-                    }
-                    IconText {
-                        name: "format_paint"
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -208,7 +200,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: root.currentIndex === 1 ? ScalerService.s(4) : 0
                         Layout.preferredHeight: root.currentIndex === 1 ? ScalerService.s(20) : 0
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.button.text
                         visible: root.currentIndex === 1
                         scale: root.currentIndex === 1 ? 1.0 : 0.0
@@ -266,12 +258,13 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(12)
 
-                    IconImage {
+                    SettingsIcon {
+                        name: "captive_portal"
+                        textColor: theme.button.text
                         path: "settings/network.png"
                         opacity: root.animationProgress > 0.6 ? 1 : 0
                         rotation: mouseAreaNetwork.containsMouse ? 15 : 0
                         scale: mouseAreaNetwork.containsMouse ? 1.05 : 1.0
-                        visible: Settings.appearance.styleIcons === "image"
                         Behavior on rotation {
                             NumberAnimation {
                                 duration: 500
@@ -282,11 +275,6 @@ Rectangle {
                                 duration: 200
                             }
                         }
-                    }
-                    IconText {
-                        name: "captive_portal"
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -301,7 +289,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: root.currentIndex === 2 ? ScalerService.s(4) : 0
                         Layout.preferredHeight: root.currentIndex === 2 ? ScalerService.s(20) : 0
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.button.text
                         visible: root.currentIndex === 2
                         scale: root.currentIndex === 2 ? 1.0 : 0.0
@@ -359,12 +347,13 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(12)
 
-                    IconImage {
+                    SettingsIcon {
+                        name: "brand_awareness"
+                        textColor: theme.button.text
                         path: "settings/volume.png"
                         opacity: root.animationProgress > 0.65 ? 1 : 0
                         rotation: mouseAreaAudio.containsMouse ? -10 : 0
                         scale: mouseAreaAudio.containsMouse ? 1.05 : 1.0
-                        visible: Settings.appearance.styleIcons === "image"
                         Behavior on rotation {
                             NumberAnimation {
                                 duration: 500
@@ -375,11 +364,6 @@ Rectangle {
                                 duration: 200
                             }
                         }
-                    }
-                    IconText {
-                        name: "brand_awareness"
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -394,7 +378,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: root.currentIndex === 3 ? ScalerService.s(4) : 0
                         Layout.preferredHeight: root.currentIndex === 3 ? ScalerService.s(20) : 0
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.button.text
                         visible: root.currentIndex === 3
                         scale: root.currentIndex === 3 ? 1.0 : 0.0
@@ -452,12 +436,13 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(12)
 
-                    IconImage {
+                    SettingsIcon {
+                        name: "avg_pace"
+                        textColor: theme.button.text
                         path: "settings/speedometer.png"
                         opacity: root.animationProgress > 0.7 ? 1 : 0
                         rotation: mouseAreaPerformance.containsMouse ? 30 : 0
                         scale: mouseAreaPerformance.containsMouse ? 1.05 : 1.0
-                        visible: Settings.appearance.styleIcons === "image"
                         Behavior on rotation {
                             NumberAnimation {
                                 duration: 500
@@ -468,11 +453,6 @@ Rectangle {
                                 duration: 200
                             }
                         }
-                    }
-                    IconText {
-                        name: "avg_pace"
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -487,7 +467,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: root.currentIndex === 4 ? ScalerService.s(4) : 0
                         Layout.preferredHeight: root.currentIndex === 4 ? ScalerService.s(20) : 0
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.button.text
                         visible: root.currentIndex === 4
                         scale: root.currentIndex === 4 ? 1.0 : 0.0
@@ -545,11 +525,12 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(12)
 
-                    IconImage {
+                    SettingsIcon {
+                        name: "keyboard_keys"
+                        textColor: theme.button.text
                         path: "settings/keyboard.png"
                         opacity: root.animationProgress > 0.75 ? 1 : 0
                         rotation: mouseAreaShortcuts.containsMouse ? -15 : 0
-                        visible: Settings.appearance.styleIcons === "image"
                         scale: mouseAreaShortcuts.containsMouse ? 1.05 : 1.0
                         Behavior on rotation {
                             NumberAnimation {
@@ -561,11 +542,6 @@ Rectangle {
                                 duration: 200
                             }
                         }
-                    }
-                    IconText {
-                        name: "keyboard"
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -580,7 +556,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: root.currentIndex === 5 ? ScalerService.s(4) : 0
                         Layout.preferredHeight: root.currentIndex === 5 ? ScalerService.s(20) : 0
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.button.text
                         visible: root.currentIndex === 5
                         scale: root.currentIndex === 5 ? 1.0 : 0.0
@@ -638,12 +614,13 @@ Rectangle {
                     anchors.margins: ScalerService.s(8)
                     spacing: ScalerService.s(12)
 
-                    IconImage {
+                    SettingsIcon {
+                        name: "info"
+                        textColor: theme.button.text
                         path: "settings/mark.png"
                         opacity: root.animationProgress > 0.8 ? 1 : 0
                         rotation: mouseAreaSystem.containsMouse ? 10 : 0
                         scale: mouseAreaSystem.containsMouse ? 1.05 : 1.0
-                        visible: Settings.appearance.styleIcons === "image"
                         Behavior on rotation {
                             NumberAnimation {
                                 duration: 500
@@ -654,11 +631,6 @@ Rectangle {
                                 duration: 200
                             }
                         }
-                    }
-                    IconText {
-                        name: "info"
-                        textColor: theme.button.text
-                        visible: Settings.appearance.styleIcons === "icon"
                     }
 
                     CustomText {
@@ -673,7 +645,7 @@ Rectangle {
                     Rectangle {
                         Layout.preferredWidth: root.currentIndex === 6 ? ScalerService.s(4) : 0
                         Layout.preferredHeight: root.currentIndex === 6 ? ScalerService.s(20) : 0
-                        radius: ScalerService.s(2)
+                        radius: StyleService.radius(2)
                         color: theme.button.text
                         visible: root.currentIndex === 6
                         scale: root.currentIndex === 6 ? 1.0 : 0.0

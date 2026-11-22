@@ -40,7 +40,8 @@ Item {
     clip: true
     color: theme.primary.background
     radius: ScalerService.s(Settings.appearance.radius1)
-    border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+    RetroFrame {}
+    border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
     border.color: theme.button.border
     Behavior on implicitHeight {
       NumberAnimation {
@@ -120,8 +121,8 @@ Item {
             Text {
               anchors.centerIn: parent
               text: "No Art"
-              font.family: "ComicShannsMono Nerd Font"
-              font.pixelSize: ScalerService.s(14)
+              font.family: FontService.family
+              font.pixelSize: FontService.pixelSize(14, FontService.family)
               color: theme.primary.dim_foreground
               visible: albumImage.status !== Image.Ready
             }
@@ -150,7 +151,7 @@ Item {
               }
             }
             text: root.mprisPlayer ? (root.mprisPlayer.trackTitle || "No song playing") : "No song playing"
-            font.family: "ComicShannsMono Nerd Font"
+            font.family: FontService.family
             font.pixelSize: ScalerService.s(20)
             font.bold: true
             color: theme.primary.foreground
@@ -206,7 +207,7 @@ Item {
           Rectangle {
             Layout.preferredWidth: ScalerService.s(48)
             Layout.preferredHeight: ScalerService.s(48)
-            radius: ScalerService.s(24)
+            radius: StyleService.radius(24)
             color: prevArea.containsMouse ? theme.button.text : theme.button.background
             opacity: root.animationProgress > 0.5 ? 1 : 0
             Behavior on opacity {
@@ -242,7 +243,7 @@ Item {
           Rectangle {
             Layout.preferredWidth: ScalerService.s(64)
             Layout.preferredHeight: ScalerService.s(64)
-            radius: ScalerService.s(32)
+            radius: StyleService.radius(32)
             color: playArea.containsMouse ? theme.button.text : theme.button.background
             opacity: root.animationProgress > 0.6 ? 1 : 0
             Behavior on opacity {
@@ -278,7 +279,7 @@ Item {
           Rectangle {
             Layout.preferredWidth: ScalerService.s(48)
             Layout.preferredHeight: ScalerService.s(48)
-            radius: ScalerService.s(24)
+            radius: StyleService.radius(24)
             color: nextArea.containsMouse ? theme.button.text : theme.button.background
             opacity: root.animationProgress > 0.7 ? 1 : 0
             Behavior on opacity {
@@ -354,7 +355,7 @@ Item {
           Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: ScalerService.s(6)
-            radius: ScalerService.s(3)
+            radius: StyleService.radius(3)
             color: theme.primary.dim_background
             opacity: root.animationProgress > 0.7 ? 1 : 0
             Behavior on opacity {

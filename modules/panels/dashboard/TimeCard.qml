@@ -34,7 +34,8 @@ Item {
         }
         color: theme.primary.background
         radius: ScalerService.s(Settings.appearance.radius1)
-        border.width: Settings.appearance.enableBorder ? ScalerService.s(3) : 0
+        RetroFrame {}
+        border.width: Settings.appearance.enableBorder ? StyleService.borderWidth(3) : 0
         border.color: theme.button.border
 
         RowLayout {
@@ -74,7 +75,7 @@ Item {
                 Layout.preferredWidth: ScalerService.s(4)
                 Layout.preferredHeight: root.animationProgress > 0.47 ? ScalerService.s(70) : 0
                 color: theme.primary.foreground
-                radius: ScalerService.s(2)
+                radius: StyleService.radius(2)
                 Behavior on Layout.preferredHeight {
                     NumberAnimation {
                         duration: 500

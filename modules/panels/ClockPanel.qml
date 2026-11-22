@@ -60,7 +60,7 @@ PanelWindow {
   Rectangle {
     id: clockContainer
     anchors.fill: parent
-    radius: ScalerService.s(10)
+    radius: StyleService.radius(10)
     color: "transparent"
 
     RowLayout {
@@ -89,7 +89,7 @@ PanelWindow {
         Layout.preferredWidth: ScalerService.s(10)
         Layout.preferredHeight: parent.height/2
         color: "#ffffff"
-        radius: ScalerService.s(10)
+        radius: StyleService.radius(10)
       }
 
       // Phần hiển thị ngày tháng

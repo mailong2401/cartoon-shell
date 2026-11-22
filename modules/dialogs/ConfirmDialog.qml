@@ -98,7 +98,7 @@ PanelWindow {
 
   Rectangle {
     anchors.fill: parent
-    radius: ScalerService.s(15)
+    radius: StyleService.radius(15)
     color: theme.primary.background
     border.color: theme.normal.black
     border.width: ScalerService.s(3)
@@ -111,9 +111,9 @@ PanelWindow {
       Text {
         text: lang?.confirm?.title || "Xác nhận"
         color: theme.primary.foreground
-        font.pixelSize: ScalerService.s(24)
+        font.pixelSize: FontService.pixelSize(24, FontService.family)
         font.bold: true
-        font.family: "ComicShannsMono Nerd Font"
+        font.family: FontService.family
         anchors.horizontalCenter: parent.horizontalCenter
       }
 
@@ -121,7 +121,7 @@ PanelWindow {
         text: (lang?.confirm?.message || "Bạn có chắc chắn muốn {action}?").replace("{action}", pendingActionLabel)
         color: theme.primary.foreground
         font.pixelSize: ScalerService.s(16)
-        font.family: "ComicShannsMono Nerd Font"
+        font.family: FontService.family
         wrapMode: Text.WordWrap
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
@@ -134,7 +134,7 @@ PanelWindow {
         Rectangle {
           width: ScalerService.s(110)
           height: ScalerService.s(45)
-          radius: ScalerService.s(10)
+          radius: StyleService.radius(10)
           color: mouseAreaNo.containsMouse ? theme.button.background_select : theme.button.background
           border.color: theme.button.border
           border.width: ScalerService.s(2)
@@ -143,8 +143,8 @@ PanelWindow {
             anchors.centerIn: parent
             text: lang?.confirm?.no || "Không"
             color: theme.primary.foreground
-            font.pixelSize: ScalerService.s(18)
-            font.family: "ComicShannsMono Nerd Font"
+            font.pixelSize: FontService.pixelSize(18, FontService.family)
+            font.family: FontService.family
           }
 
           MouseArea {
@@ -159,7 +159,7 @@ PanelWindow {
         Rectangle {
           width: ScalerService.s(110)
           height: ScalerService.s(45)
-          radius: ScalerService.s(10)
+          radius: StyleService.radius(10)
           color: mouseAreaYes.containsMouse ? theme.normal.red : theme.button.background
           border.color: theme.normal.red
           border.width: ScalerService.s(2)
@@ -168,8 +168,8 @@ PanelWindow {
             anchors.centerIn: parent
             text: lang?.confirm?.yes || "Có"
             color: mouseAreaYes.containsMouse ? "white" : theme.primary.foreground
-            font.pixelSize: ScalerService.s(18)
-            font.family: "ComicShannsMono Nerd Font"
+            font.pixelSize: FontService.pixelSize(18, FontService.family)
+            font.family: FontService.family
             font.bold: true
           }
 

@@ -19,6 +19,11 @@ Singleton {
 
     property list<string> themeFiles: []
     property bool loading: false
+    property string runningMatugenKey: ""
+    property string cachedMatugenKey: ""
+    property var cachedMatugenColors: null
+    property bool refreshPending: false
+    property string lastMatugenJson: ""
     property alias palette: adapter
 
     // Theme property - sẽ chứa theme theo format mới
@@ -29,7 +34,7 @@ Singleton {
         interval: 200
         repeat: false
         onTriggered: {
-            root.refresh();
+            root.refreshNow();
         }
     }
 
@@ -126,9 +131,19 @@ Singleton {
 
         const matugenType = validMatugenSchemes.includes(Settings.appearance.matugenType) ? Settings.appearance.matugenType : "scheme-tonal-spot";
         const targetMode = Settings.appearance.mode === "light" ? "light" : "dark";
+        const key = JSON.stringify([imagePath, targetMode, matugenType]);
+        if (generateProcess.running) {
+            if (key !== runningMatugenKey)
+                refreshPending = true;
+            return;
+        }
+        if (key === cachedMatugenKey && cachedMatugenColors) {
+            root.updateColors(cachedMatugenColors);
+            return;
+        }
+        runningMatugenKey = key;
 
-        console.log("Running matugen with image:", imagePath);
-        generateProcess.command = ["matugen", "image", imagePath, "-j", "hex", "-m", targetMode, "--prefer=saturation"];
+        generateProcess.command = ["matugen", "image", imagePath, "-j", "hex", "-m", targetMode, "-t", matugenType, "--prefer=saturation"];
         generateProcess.running = true;
     }
 
@@ -142,11 +157,51 @@ Singleton {
     }
 
     function changeTheme(newTheme) {
+        if (newTheme === "retro-pixel") {
+            if (Settings.appearance.theme !== "retro-pixel") {
+                const snapshot = {};
+                for (const key of ["theme", "mode", "dynamic", "font", "iconTheme", "styleIcons", "radius1", "radius2", "radius3", "enableBorder"])
+                    snapshot[key] = Settings.appearance[key];
+                Settings.appearance.retroPrevious = snapshot;
+            }
+            Settings.appearance.dynamic = false;
+            Settings.appearance.mode = "light";
+            Settings.appearance.font = "VT323";
+            Settings.appearance.iconTheme = "pixel";
+            Settings.appearance.styleIcons = "image";
+            Settings.appearance.radius1 = 0;
+            Settings.appearance.radius2 = 0;
+            Settings.appearance.radius3 = 0;
+            Settings.appearance.enableBorder = true;
+            Settings.appearance.theme = newTheme;
+            Settings.saveImmediate();
+            return root.theme;
+        }
+        if (Settings.appearance.theme === "retro-pixel")
+            restoreRetroAppearance();
         if (newTheme !== Settings.appearance.theme) {
             Settings.appearance.theme = newTheme;
             Settings.appearance.dynamic = (newTheme === "matugen");
         }
+        Settings.saveImmediate();
         return root.theme;
+    }
+
+    function restoreRetroAppearance() {
+        const previous = Settings.appearance.retroPrevious || {};
+        const defaults = { mode: "dark", font: "ComicShannsMono Nerd Font", iconTheme: "classic",
+            styleIcons: "image", radius1: 22, radius2: 16, radius3: 8, enableBorder: false };
+        for (const key of Object.keys(defaults))
+            Settings.appearance[key] = previous[key] !== undefined ? previous[key] : defaults[key];
+    }
+
+    function restorePreviousTheme() {
+        const previous = Settings.appearance.retroPrevious || {};
+        restoreRetroAppearance();
+        Settings.appearance.mode = previous.mode || "dark";
+        Settings.appearance.dynamic = previous.dynamic !== undefined ? previous.dynamic : true;
+        Settings.appearance.theme = previous.theme || "matugen";
+        Settings.saveImmediate();
     }
 
     function getFallbackTheme() {
@@ -244,6 +299,11 @@ Singleton {
     }
 
     function refresh() {
+        reloadTimer.restart();
+    }
+
+    function refreshNow() {
+        if (!Settings.ready) return;
         root.loading = true;
 
         if (Settings.appearance.theme === "matugen" || Settings.appearance.dynamic) {
@@ -267,7 +327,7 @@ Singleton {
             return;
         }
 
-        var path = "";
+        var path = name === "retro-pixel" ? Directories.assetsPath + "/themes/retro-pixel.json" : "";
         for (var i = 0; i < themeFiles.length; i++) {
             var fileName = themeFiles[i].split("/").pop().replace(".json", "");
             if (fileName === name) {
@@ -277,11 +337,11 @@ Singleton {
         }
 
         if (path) {
-            themeReader.path = "";
-            themeReader.path = path;
+            if (themeReader.path === path) themeReader.reload();
+            else themeReader.path = path;
         } else {
-            fallbackThemeReader.path = "";
-            fallbackThemeReader.path = matugenFilePath;
+            if (fallbackThemeReader.path === matugenFilePath) fallbackThemeReader.reload();
+            else fallbackThemeReader.path = matugenFilePath;
         }
     }
 
@@ -299,7 +359,7 @@ Singleton {
             let changed = false;
 
             for (const key in materialData) {
-                if (palette.hasOwnProperty(key) && palette[key] !== materialData[key]) {
+                if (palette.hasOwnProperty(key) && String(palette[key]).toLowerCase() !== String(materialData[key]).toLowerCase()) {
                     palette[key] = materialData[key];
                     changed = true;
                 }
@@ -310,18 +370,17 @@ Singleton {
         } else {
             let changed = false;
             for (const key in data) {
-                if (palette.hasOwnProperty(key) && palette[key] !== data[key]) {
+                if (palette.hasOwnProperty(key) && String(palette[key]).toLowerCase() !== String(data[key]).toLowerCase()) {
                     palette[key] = data[key];
                     changed = true;
                 }
             }
+            root._currentTheme = null;
+            root.theme = getThemeFromPalette();
             if (changed) {
                 stateFileView.writeAdapter();
                 createMatugenJsonFile();
             }
-
-            root._currentTheme = null;
-            root.theme = getThemeFromPalette();
         }
 
         root.loading = false;
@@ -410,7 +469,6 @@ Singleton {
                         onExited: function(exitCode) {
                             var status = stdout.text.trim();
                             if (status === "EXISTS") {
-                                console.log("Using cached thumbnail for video:", thumbPath);
                                 root._runMatugen(thumbPath);
                             } else {
                                 console.warn("Thumbnail not found in cache:", thumbPath);
@@ -439,7 +497,6 @@ Singleton {
         }
 
         // Nếu là ảnh thì chạy trực tiếp
-        console.log("Using image directly:", wallpaper);
         _runMatugen(wallpaper);
     }
 
@@ -465,35 +522,17 @@ Singleton {
         return path.split("/").pop().replace(/\.json$/i, "").split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
     }
 
+    FileView {
+        id: matugenWriter
+        path: root.matugenFilePath
+        preload: false
+    }
+
     function createMatugenJsonFile() {
-        const themeData = root.theme;
-        const themeJson = JSON.stringify(themeData, null, 2);
-
-        var tempFile = "/tmp/matugen_temp_" + Date.now() + ".json";
-        var cmd = `echo '${themeJson.replace(/'/g, "'\"'\"'")}' > "${tempFile}" && mv "${tempFile}" "${matugenFilePath}"`;
-
-        try {
-            var writeProcess = Qt.createQmlObject(`
-                import QtQuick
-                import Quickshell.Io
-                Process {
-                    id: writeProcess
-                    command: ["bash", "-c", "${cmd.replace(/"/g, '\\"')}"]
-                    onExited: function(exitCode) {
-                        if (exitCode === 0) {
-                            console.log("matugen.json created successfully")
-                        } else {
-                            console.error("Failed to create matugen.json")
-                        }
-                        writeProcess.destroy()
-                    }
-                }
-            `, root, "CreateMatugenFileProcess");
-
-            writeProcess.running = true;
-        } catch (e) {
-            console.error("Error creating matugen.json:", e);
-        }
+        const themeJson = JSON.stringify(root.theme, null, 2);
+        if (themeJson === lastMatugenJson) return;
+        lastMatugenJson = themeJson;
+        matugenWriter.setText(themeJson);
     }
 
     function triggerMatugenOnThemeChange(themeMode) {
@@ -597,8 +636,6 @@ Singleton {
             if (Settings.ready) {
                 root.refresh();
                 settingsReadyTimer.stop();
-            } else {
-                console.log("Still waiting for settings...");
             }
         }
     }
@@ -608,12 +645,25 @@ Singleton {
         workingDirectory: Quickshell.shellDir
         running: false
         onExited: exitCode => {
+            // A wallpaper request may finish after a static preset was selected.
+            if (!Settings.appearance.dynamic && Settings.appearance.theme !== "matugen") {
+                root.refreshPending = false;
+                root.loading = false;
+                return;
+            }
+            if (root.refreshPending) {
+                root.refreshPending = false;
+                root.refresh();
+                return;
+            }
             if (exitCode === 0) {
                 try {
                     var jsonText = stdout.text.trim();
                     if (jsonText) {
                         var jsonData = JSON.parse(jsonText);
-                        root.updateColors(root.parseMatugen(jsonData));
+                        root.cachedMatugenKey = root.runningMatugenKey;
+                        root.cachedMatugenColors = root.parseMatugen(jsonData);
+                        root.updateColors(root.cachedMatugenColors);
                     } else {
                         console.error("Matugen returned empty output");
                         root.loading = false;
@@ -633,6 +683,9 @@ Singleton {
 
     FileView {
         id: themeReader
+        onLoadFailed: {
+            root.updateColors(root.getFallbackTheme());
+        }
         onLoaded: {
             try {
                 var jsonText = text();
@@ -670,11 +723,12 @@ Singleton {
     FileView {
         id: stateFileView
         path: root.stateFilePath
+        printErrors: false
         watchChanges: true
         onFileChanged: reload()
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
-                writeAdapter();
+                Qt.callLater(() => stateFileView.writeAdapter());
             else
                 console.error("State File Error:", error);
         }

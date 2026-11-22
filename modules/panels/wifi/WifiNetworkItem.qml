@@ -49,7 +49,7 @@ ColumnLayout {
         color: networkData.isConnected ? theme.normal.green : theme.button.background
         Layout.preferredHeight: iconItem.height
         Layout.preferredWidth: iconItem.height
-        radius: ScalerService.s(16)
+        radius: StyleService.radius(16)
         IconText{
           anchors.centerIn: parent
           id: iconItem

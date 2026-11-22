@@ -20,11 +20,12 @@ Singleton {
     running: false
 
     stdout: StdioCollector {
-      onTextChanged: {
+      onStreamFinished: {
         try {
-          root.dataModel = JSON.parse(text)
+          const data = JSON.parse(text)
+          if (data.current) root.dataModel = data
+          else root.errorMessage = data.error?.message || "Weather unavailable"
         } catch (e) {
-          console.log("JSON parse error:", e)
         }
       }
     }
@@ -66,10 +67,9 @@ Singleton {
     root.updateWeather()
   }
   function updateWeather() {
+    if (!Settings.ready || weatherProcess.running) return
     if (root.apiKey === "" || root.apiKey === undefined) {
       root.errorMessage = "Vui lòng nhập API key"
-      root.temperature = "No API"
-      root.condition = "Chưa có key"
       return
     }
 
@@ -97,6 +97,20 @@ Singleton {
   }
 
   // Listen for settings changes
+  Connections {
+    target: Settings
+    function onSettingsLoaded() { refreshTimer.restart() }
+  }
+  Connections {
+    target: Settings.weather
+    function onKeyApiChanged() { refreshTimer.restart() }
+    function onLocationChanged() { refreshTimer.restart() }
+  }
+  Timer {
+    id: refreshTimer
+    interval: 200
+    onTriggered: root.updateWeather()
+  }
 
   Component.onCompleted: {
     root.updateWeather()

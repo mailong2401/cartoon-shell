@@ -36,6 +36,7 @@ Singleton {
     }
 
     function saveImmediate() {
+        saveTimer.stop();
         settingsFileView.writeAdapter();
         root.ready = true;
         root.settingsSaved();
@@ -45,14 +46,12 @@ Singleton {
         id: settingsFileView
         path: Directories.shellConfigSettingsPath
         printErrors: false
+        // Theme snapshots must reach disk before another preset is selected.
+        blockWrites: true
+        atomicWrites: true
         watchChanges: true
         onFileChanged: reload()
         onAdapterUpdated: saveTimer.start()
-        onPathChanged: {
-            if (path !== undefined) {
-                reload();
-            }
-        }
         onLoaded: function () {
             if (!root.ready) {
                 root.ready = true;
@@ -61,7 +60,7 @@ Singleton {
         }
         onLoadFailed: function (error) {
             if (error === FileViewError.FileNotFound) {
-                writeAdapter();
+                Qt.callLater(() => settingsFileView.writeAdapter());
             }
         }
     }
@@ -81,6 +80,7 @@ Singleton {
 
     component Effects: JsonObject {
         property string workspaceAnimation: ""
+        property bool ambientAnimations: false
     }
     component Dashboard: JsonObject {
         property string fullname: "long"
@@ -124,6 +124,7 @@ Singleton {
         property string iconWorkspace: "pacman"
         property string iconLauncher: "default"
         property int workspaceCount: 9
+        property var battery: ({ "style": 1, "active": true })
         property var ram: {
             "style": 1,
             "active": true
@@ -171,6 +172,8 @@ Singleton {
         property string countryFlag: "vietnam"
         property string fonts: ""
         property string styleIcons: "image"
+        property string iconTheme: "classic"
+        property var retroPrevious: ({})
         property int radius1: 22
         property int radius2: 16
         property int radius3: 8

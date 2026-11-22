@@ -9,7 +9,7 @@ Text {
 
   property bool isBold: false
   property color textColor: theme.primary.foreground
-  property string fontFamily: Settings.appearance.font
+  property string fontFamily: FontService.family
   readonly property var sizeMap: ({
       "4sx": 4,
       "2xs": 8,
@@ -38,7 +38,7 @@ Text {
     }
   }
   Behavior on font.pixelSize {
-    ColorAnimation {
+    NumberAnimation {
       duration: 200
     }
   }
@@ -52,8 +52,10 @@ Text {
   text: name
   color: textColor
 
-  font.family: fontFamily
+  font.family: FontService.textFamily(text, fontFamily)
+  font.hintingPreference: Font.PreferFullHinting
+  renderType: Text.NativeRendering
   font.bold: isBold
 
-  font.pixelSize: ScalerService.s(sizeMap[size] ?? 32)
+  font.pixelSize: FontService.pixelSize(sizeMap[size] ?? 32, fontFamily)
 }
